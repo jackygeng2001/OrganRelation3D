@@ -1,0 +1,82 @@
+{
+ "kind": "header",
+ "schema": "brats_small_et_v1",
+ "runs": [
+  {
+   "run_dir": "/home/geng/projects/OrganRelation3D/runs/brats2018_p2_r2_nodes_fold0",
+   "run_id": "259093ba-b42a-465f-b9c1-45d691a11795",
+   "checkpoint": "last.ckpt",
+   "checkpoint_sha256": "6a28fdde40e8f434985aed73d943f2cd304ed774af77c4017f2952b3791c3ead",
+   "global_step": 18240,
+   "epoch": 80,
+   "training_commit": {
+    "commit": "be80de09f34fdbe02ac8026a578ee06e3d9a75d5",
+    "dirty": false
+   },
+   "source_matches_training": true,
+   "fold": 0
+  },
+  {
+   "run_dir": "/home/geng/projects/OrganRelation3D/runs/brats2018_p2_r2_nodes_fold1",
+   "run_id": "8473e863-aa8d-488e-8c89-f6d2c51814af",
+   "checkpoint": "last.ckpt",
+   "checkpoint_sha256": "c0cce8392725778b1a0d50c00d1428267560c2af624e26760041f4eeffd24d79",
+   "global_step": 18240,
+   "epoch": 80,
+   "training_commit": {
+    "commit": "be80de09f34fdbe02ac8026a578ee06e3d9a75d5",
+    "dirty": false
+   },
+   "source_matches_training": true,
+   "fold": 1
+  },
+  {
+   "run_dir": "/home/geng/projects/OrganRelation3D/runs/brats2018_p2_r2_nodes_fold2",
+   "run_id": "ec687424-c449-4ff4-a719-16bae6cff272",
+   "checkpoint": "last.ckpt",
+   "checkpoint_sha256": "0f87be1b1f0b1547df16be69dd414b85e98c4dbabf241d63161eef7e2c923c3f",
+   "global_step": 18240,
+   "epoch": 80,
+   "training_commit": {
+    "commit": "be80de09f34fdbe02ac8026a578ee06e3d9a75d5",
+    "dirty": false
+   },
+   "source_matches_training": true,
+   "fold": 2
+  },
+  {
+   "run_dir": "/home/geng/projects/OrganRelation3D/runs/brats2018_p2_r2_nodes_fold3",
+   "run_id": "e2473b95-80e8-4de4-94d4-6e7b88d6d752",
+   "checkpoint": "last.ckpt",
+   "checkpoint_sha256": "2e767b65fec19aedb24df3b981a20cb6042a93d77ec8fd1259086286affa8645",
+   "global_step": 18240,
+   "epoch": 80,
+   "training_commit": {
+    "commit": "be80de09f34fdbe02ac8026a578ee06e3d9a75d5",
+    "dirty": false
+   },
+   "source_matches_training": true,
+   "fold": 3
+  },
+  {
+   "run_dir": "/home/geng/projects/OrganRelation3D/runs/brats2018_p2_r2_nodes_fold4",
+   "run_id": "55ddd7b6-496e-47d9-9916-4ebeb2d8b2f7",
+   "checkpoint": "last.ckpt",
+   "checkpoint_sha256": "e9044df3cb8ab541785d7aefac6797e036bdab8b7e64493621bbbb3c932732b3",
+   "global_step": 18240,
+   "epoch": 80,
+   "training_commit": {
+    "commit": "be80de09f34fdbe02ac8026a578ee06e3d9a75d5",
+    "dirty": false
+   },
+   "source_matches_training": true,
+   "fold": 4
+  }
+ ],
+ "execution": {
+  "device": "cuda",
+  "precision": "training settings"
+ },
+ "source": null,
+ "data_cache": "/home/geng/projects/OrganRelation3D/cache/npy"
+}

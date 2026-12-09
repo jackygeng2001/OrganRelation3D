@@ -27,7 +27,12 @@ from pathlib import Path
 
 import numpy as np
 
-CONFIG = Path(__file__).resolve().parents[1] / 'configs/abdomen/location_prior.json'
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src'))
+# 终端输出与主训练相同：检查清单、64 列每轮报告、结束块、ASCII 进度条
+from organ_relation.training.console import checklist, duration, end_block, progress_bar, report_block, write  # noqa: E402
+
+CONFIG = ROOT / 'configs/abdomen/location_prior.json'
 
 
 # ---------------------------------------------------------------- 工具
@@ -44,8 +49,22 @@ def atomic_npz(path, **arrays):
     os.replace(tmp, path)
 
 
-def log(message):
-    print(time.strftime('%m-%d %H:%M:%S ') + message, flush=True)
+def gib(value):
+    return f'{value / 2**30:.2f} GiB' if value is not None else 'CPU'
+
+
+def environment_items(device):
+    """检查清单里的设备与代码版本两项。"""
+    import torch
+    from organ_relation.provenance import git_state
+    if device.type == 'cuda':
+        name = torch.cuda.get_device_name(device)
+        name += f", ROCm {'.'.join(torch.version.hip.split('.')[:2])}" if torch.version.hip else f', CUDA {torch.version.cuda}'
+    else:
+        name = 'CPU'
+    git = git_state()
+    code = (f"{git['commit'][:7]} ({'dirty' if git.get('dirty') else 'clean'})" if git.get('commit') else '-')
+    return [('Device', name), ('Code', code + f", PyTorch {torch.__version__.split('+')[0]}")]
 
 
 def config_digest(cfg):
@@ -96,13 +115,15 @@ def prepare(cfg, data_root, work, workers):
         return json.loads(marker.read_text())['splits']
     cases = list_ct(data_root)
     items = [i for split in cases.values() for i in split if not (out / f'{i[0]}.npz').exists()]
-    log(f'prepare: {len(items)} cases to resample')
     from multiprocessing import Pool
+    started, bar = time.perf_counter(), progress_bar(len(items), 0, 'Prepare')
     with Pool(workers) as pool:
         for case, image, label, meta in pool.imap_unordered(
                 _resample_worker, [(i, cfg['spacing_xyz_mm'], cfg['hu_window']) for i in items]):
             atomic_npz(out / f'{case}.npz', image=image, label=label, meta=np.frombuffer(json.dumps(meta).encode(), np.uint8))
-            log(f'prepare: {case} {image.shape}')
+            bar.update(1)
+    bar.close()
+    write(end_block(f'[DONE] Resampled {len(items)} CT cases', 'Prepare', '', f'Time {duration(time.perf_counter() - started)}'))
     splits = {name: [c for c, _, _ in items_] for name, items_ in cases.items()}
     atomic_json(marker, dict(key=key, splits=splits))
     return splits
@@ -206,9 +227,12 @@ def restore_rng(rng, state, device):
         torch.cuda.set_rng_state(state['cuda'], device)
 
 
-def train_model(model_dir, store, outputs, in_channels, cfg, schedule, seed, device, *, stop_after=None):
+def train_model(model_dir, store, outputs, in_channels, cfg, schedule, seed, device, *, stop_after=None,
+                inputs_text='CT', fold_text='-'):
     """固定轮数训练，每轮结束原子保存完整状态；已有 checkpoint 时严格续跑。返回最后一轮的模型。"""
     import torch
+    name = model_dir.name
+    short = name.replace('anchor_fold', 'anchor ').replace('anchor_full', 'anchor all')  # 报告栏宽 10 字符
     model_dir.mkdir(parents=True, exist_ok=True)
     final = model_dir / 'final.pt'
     identity = dict(config=config_digest(cfg), outputs=outputs, in_channels=in_channels, cases=store.cases,
@@ -219,6 +243,7 @@ def train_model(model_dir, store, outputs, in_channels, cfg, schedule, seed, dev
             raise ValueError(f'{model_dir}: finished model was trained under another identity')
         model = network(cfg, in_channels, len(outputs)).to(device)
         model.load_state_dict(state['model'])
+        write(end_block('[INFO] Already trained, final model loaded', f'Model {name}'))
         return model
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -236,12 +261,32 @@ def train_model(model_dir, store, outputs, in_channels, cfg, schedule, seed, dev
         optimizer.load_state_dict(state['optimizer'])
         restore_rng(rng, state['rng'], device)
         epoch = state['epoch']
-        log(f'{model_dir.name}: resume after epoch {epoch}/{schedule["epochs"]}')
     autocast = dict(device_type='cuda', dtype=torch.bfloat16) if device.type == 'cuda' else None
     history = model_dir / 'history.jsonl'
+    epochs, iterations = schedule['epochs'], schedule['iterations_per_epoch']
+    net, aug = cfg['network'], cfg['intensity_augmentation']
+    write(checklist([
+        ('Run', f'abdomen_location_prior / {name}'), ('Fold', fold_text), *environment_items(device),
+        ('Dataset', f'AMOS22 CT, {len(store.cases)} train cases'),
+        ('Data', 'x'.join(f'{v:g}' for v in cfg['spacing_xyz_mm']) + f" mm, HU {cfg['hu_window'][0]}..{cfg['hu_window'][1]}, "
+                 + 'patch ' + 'x'.join(map(str, cfg['patch_zyx']))),
+        ('Model', f'MONAI UNet {net["channels"][0]}-{net["channels"][-1]}, {in_channels} in / {len(outputs)} out'),
+        ('Inputs', inputs_text),
+        ('Params', f'{sum(p.numel() for p in model.parameters()):,}'),
+        ('Loss', 'BCE + Dice, ' + ' / '.join(outputs)),
+        ('Precision', 'bf16 autocast' if autocast else 'FP32'),
+        ('Optimizer', f"AdamW, lr {cfg['optimizer']['lr']:.2e} cosine, wd {cfg['optimizer']['weight_decay']:g}, batch {cfg['batch_size']}"),
+        ('Epochs', f'max {epochs} x {iterations} steps, no validation'),
+        ('Augment', f"intensity +-{aug['scale']:g}, no flip"),
+        ('Checkpoint', 'every epoch'),
+        ('Resume', f'after epoch {epoch}/{epochs}' if epoch else 'fresh run')]))
+    session_seconds, session_epochs = 0.0, 0
     while epoch < schedule['epochs']:
         model.train()
         started, losses = time.perf_counter(), []
+        if device.type == 'cuda':
+            torch.cuda.reset_peak_memory_stats(device)
+        bar = progress_bar(iterations, 0, f'Model {name} Epoch {epoch + 1}/{epochs}')
         for it in range(schedule['iterations_per_epoch']):
             step = epoch * schedule['iterations_per_epoch'] + it
             for group in optimizer.param_groups:
@@ -262,6 +307,10 @@ def train_model(model_dir, store, outputs, in_channels, cfg, schedule, seed, dev
             loss.backward()
             optimizer.step()
             losses.append(float(loss))
+            seconds_per_step = (time.perf_counter() - started) / (it + 1)
+            bar.set_postfix_str(f'loss {np.mean(losses):.3f} ETA {duration(seconds_per_step * (iterations - it - 1))}', refresh=False)
+            bar.update(1)
+        bar.close()
         epoch += 1
         row = dict(epoch=epoch, loss=float(np.mean(losses)), lr=lr_at(epoch * schedule['iterations_per_epoch'] - 1),
                    seconds=time.perf_counter() - started)
@@ -271,12 +320,22 @@ def train_model(model_dir, store, outputs, in_channels, cfg, schedule, seed, dev
         os.replace(tmp, checkpoint)
         with history.open('a') as stream:  # 日志在 checkpoint 之后追加；续跑时以 checkpoint 为准
             stream.write(json.dumps(row) + '\n')
-        log(f'{model_dir.name}: epoch {epoch}/{schedule["epochs"]} loss {row["loss"]:.4f} {row["seconds"]:.0f}s')
+        session_seconds += row['seconds']
+        session_epochs += 1
+        peak = torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None
+        write(report_block(f'[Epoch {epoch:03d}/{epochs:03d}]',
+                           [('Train Loss', f"{row['loss']:.4f}", 'Val Dice', '-'),
+                            ('Lr', f"{row['lr']:.2e}", 'GPU Peak', gib(peak)),
+                            ('Model', short, 'Time', duration(row['seconds']))],
+                           '[INFO] No validation; the last epoch is used',
+                           f'ETA {duration(session_seconds / session_epochs * (epochs - epoch))}'))
         if stop_after is not None and epoch >= stop_after:
             return None
     tmp = model_dir / 'final.tmp.pt'
     torch.save(dict(identity=identity, model=model.state_dict()), tmp)
     os.replace(tmp, final)
+    trained = sum(json.loads(line)['seconds'] for line in history.read_text().splitlines() if line.strip())
+    write(end_block(f'[DONE] Reached the maximum of {epochs} epochs', f'Model {name}', '', f'Train {duration(trained)}'))
     return model
 
 
@@ -290,6 +349,7 @@ def predict(model, cases, store_loader, out_dir, cfg, device, outputs):
         return
     model.eval()
     inf = cfg['inference']
+    started, bar = time.perf_counter(), progress_bar(len(todo), 0, f'Predict {out_dir.name}')
     for c in todo:
         image, prior = store_loader(c)
         x = torch.from_numpy(model_input(image, prior))[None].to(device)
@@ -304,7 +364,10 @@ def predict(model, cases, store_loader, out_dir, cfg, device, outputs):
         prob = logits.float().sigmoid()[0].cpu().numpy()
         atomic_npz(out_dir / f'{c}.npz', prob=np.round(prob * 255).astype(np.uint8),
                    organs=np.array(list(outputs)))
-        log(f'predict {out_dir.name}: {c}')
+        bar.update(1)
+    bar.close()
+    write(end_block(f'[DONE] Predicted {len(todo)} cases', f'Output {out_dir.name}', '',
+                    f'Time {duration(time.perf_counter() - started)}'))
 
 
 # ---------------------------------------------------------------- 阶段
@@ -324,8 +387,10 @@ def anchor_stage(cfg, work, splits, device, stop_after=None):
         if all((prior_dir / f'{c}.npz').exists() for c in apply):
             continue
         store = Store(work, fit)
+        fold_text = (f"anchor {name[len('anchor_fold'):]}/{k}, {len(fit)} fit / {len(apply)} predicted"
+                     if name.startswith('anchor_fold') else f'- (all {len(fit)} training cases)')
         model = train_model(work / 'models' / name, store, organs, 1, cfg, cfg['anchor'], cfg['seeds']['main'], device,
-                            stop_after=stop_after)
+                            stop_after=stop_after, inputs_text='CT', fold_text=fold_text)
         if model is None:
             return False
         del store
@@ -351,8 +416,11 @@ def group_stage(cfg, work, splits, device, groups, stop_after=None):
             raise ValueError(f'unknown inputs {spec["inputs"]}')
         channels = 1 + (0 if prior is None else len(anchors))
         store = Store(work, splits['train'], prior)
+        inputs_text = {'ct': 'CT', 'ct+predicted_prior': 'CT + predicted ' + '/'.join(anchors),
+                       'ct+ground_truth_prior': 'CT + true ' + '/'.join(anchors)}[spec['inputs']]
         model = train_model(work / 'models' / name, store, targets, channels, cfg, cfg['target'],
-                            cfg['seeds'][spec['seed']], device, stop_after=stop_after)
+                            cfg['seeds'][spec['seed']], device, stop_after=stop_after, inputs_text=inputs_text,
+                            fold_text=f"- (official split, seed {cfg['seeds'][spec['seed']]})")
         if model is None:
             return False
         del store
@@ -449,6 +517,8 @@ def evaluate(cfg, work, splits, groups):
             'G1b is G1 with another seed (run-to-run noise); G3 is an upper bound with ground-truth neighbour masks.'
             + '\n'.join(lines))
     (out / 'summary.txt').write_text(text + '\n')
+    write(end_block(f'[DONE] Evaluated {len(splits["test"])} test cases', f'Groups {len(groups)}', '',
+                    'see results/summary.txt'))
     print(text)
 
 

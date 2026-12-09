@@ -79,6 +79,18 @@ class AbdomenTests(unittest.TestCase):
         self.assertEqual(sorted(sum(folds, [])), sorted(splits['train']))
         for group in ('G1', 'G1b', 'G2', 'G3'):
             self.assertEqual(len(list((whole / 'predictions' / group).glob('*.npz'))), 3, group)
+        # 终端输出与主训练同一格式：检查清单、64 列每轮报告与结束块
+        for value in ('Pre-flight Checklist', '[INFO] Run        : abdomen_location_prior / anchor_fold0',
+                      '[Training Started]', '[Epoch 001/002] | Train Loss :', '| Model      : G3',
+                      '[INFO] No validation; the last epoch is used', '[DONE] Reached the maximum of 2 epochs',
+                      '[DONE] Predicted 3 cases', '[DONE] Evaluated 3 test cases'):
+            self.assertIn(value, out)
+        blocks = [line for line in out.splitlines() if line.startswith(('====', '----', '[Epoch', '[DONE]', '[INFO]'))]
+        self.assertTrue(blocks)
+        for line in blocks:
+            self.assertLessEqual(len(line), 64, line)
+            if line.startswith(('====', '----', '[Epoch', '[DONE]')):
+                self.assertEqual(len(line), 64, line)
         text = (whole / 'results' / 'summary.txt').read_text()
         for value in ('== pancreas', '== gallbladder', 'G2 vs G1: rescued', 'G3 vs G1', 'G1b vs G1'):
             self.assertIn(value, text)

@@ -45,6 +45,11 @@ class SmallETTests(unittest.TestCase):
         self.assertEqual(status, 0, err)
         self.assertEqual(sorted(p.stem for p in (output / 'cases').glob('*.npz')), self.cases[1:])
         self.assertNotIn('WARNING', out)
+        for value in ('Pre-flight Checklist', '[Prediction Started]', '[Fold 0/1]', '| Cases      : 2/2', '[DONE] Analyzed 2 cases'):
+            self.assertIn(value, out)
+        for line in out.splitlines():
+            if line.startswith(('====', '----', '[Fold', '[DONE]', '[INFO]')):
+                self.assertLessEqual(len(line), 64, line)
         with patch.object(small, 'build_model', side_effect=AssertionError('finished cases must not be predicted again')):
             self.assertEqual(self.call(*command)[0], 0)
         case = small.load_case(output / 'cases' / f'{self.cases[1]}.npz')

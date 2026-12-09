@@ -31,9 +31,13 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 import numpy as np
 
+# 终端输出与主训练相同：检查清单、64 列报告块、结束块、ASCII 进度条
+from organ_relation.training.console import checklist, duration, end_block, progress_bar, report_block, write  # noqa: E402
+
 SCHEMA = 'brats_small_et_v1'
 THRESHOLDS = (0.5, 0.4, 0.3, 0.2, 0.1, 0.05, 0.02, 0.01)
 COMPONENT_LEVELS = (0.5, 0.2, 0.05)
+PRESENTATION_ONLY = {'src/organ_relation/training/console.py'}
 SMALL_ET = 1000  # 真值 ET 体素数 < 1000 为小 ET（与 scripts/brats_report.py 相同）
 MODALITIES = ('T1', 'T1ce', 'T2', 'FLAIR')
 FEATURES = ('log_voxels', 'max_prob', 'mean_prob', 'frac_in_pred_tc', 'frac_in_pred_wt', 'dist_to_pred_tc',
@@ -56,7 +60,8 @@ def load_run(run_dir, checkpoint_name, allow_source_change):
         raise ValueError(f'{run_dir.name}: checkpoint/run_id mismatch')
     saved = {k: v for k, v in identity['provenance']['source_hashes'].items() if k.startswith('src/')}
     current = {k: v for k, v in code_hashes().items() if k.startswith('src/')}
-    differing = sorted(k for k in set(saved) | set(current) if saved.get(k) != current.get(k))
+    # 只负责终端显示的文件不影响推理，不参与比较；模型、数据、损失等其余源码仍严格比较
+    differing = sorted(k for k in set(saved) | set(current) if saved.get(k) != current.get(k) and k not in PRESENTATION_ONLY)
     if differing and not allow_source_change:
         raise ValueError(f'{run_dir.name}: package source differs from the training commit ({len(differing)} files); '
                          'pass --allow-source-change only if those versions compute identically')
@@ -155,6 +160,31 @@ def predict(args):
             raise ValueError('existing output was written for other runs, checkpoints or devices; choose a new --output')
     else:
         header_path.write_text(json.dumps(header, indent=1))
+    from organ_relation.provenance import git_state
+    total_cases = sum(len(r['identity']['data']['split']['dev']) for r in runs)
+    done_cases = sum((output / 'cases' / f'{c}.npz').exists() for r in runs for c in r['identity']['data']['split']['dev'])
+    if device.type == 'cuda':
+        gpu = torch.cuda.get_device_name(device)
+        gpu += f", ROCm {'.'.join(torch.version.hip.split('.')[:2])}" if torch.version.hip else f', CUDA {torch.version.cuda}'
+    else:
+        gpu = 'CPU'
+    git = git_state()
+    first = runs[0]['identity']
+    write(checklist([
+        ('Run', f'small-ET experiment, {len(runs)} runs'),
+        ('Folds', ', '.join(str(f) for f in folds) + f" of {first['data']['split'].get('folds', len(runs))}"),
+        ('Device', gpu),
+        ('Code', (f"{git['commit'][:7]} ({'dirty' if git.get('dirty') else 'clean'})" if git.get('commit') else '-')
+                 + f", PyTorch {torch.__version__.split('+')[0]}"),
+        ('Models', f"{runs[0]['run_dir'].name.rsplit('_fold', 1)[0]}, {args.checkpoint_name}"),
+        ('Trained', ', '.join(sorted({(r['header']['training_commit'] or {}).get('commit', '-')[:7] for r in runs}))),
+        ('Cases', f'{total_cases} validation cases, {done_cases} already predicted'),
+        ('Precision', 'training settings (bf16, depth_sliced)' if device.type == 'cuda' else 'FP32, native convolutions'),
+        ('Thresholds', f'ET {THRESHOLDS[0]:g} to {THRESHOLDS[-1]:g} ({len(THRESHOLDS)} steps), WT/TC 0.5'),
+        ('Output', f'{output.parent.name}/{output.name}'),
+        ('Resume', f'{done_cases}/{total_cases} cases done' if done_cases else 'fresh run')],
+        started='[Prediction Started]'))
+    session_seconds, session_cases = 0.0, 0
     for r in runs:
         identity = r['identity']
         cases = sorted(identity['data']['split']['dev'])
@@ -162,13 +192,18 @@ def predict(args):
         if args.max_cases is not None:  # 只用于试跑：每个 run 最多再预测这么多例，可随后续跑补齐
             todo = todo[:args.max_cases]
         name = r['run_dir'].name
+        fold_label = f"[Fold {r['header']['fold']}/{identity['data']['split'].get('folds', len(runs))}]"
         if not todo:
-            print(f'{name}: all {len(cases)} cases already predicted', flush=True)
+            write(fold_report(fold_label, r, cases, output, None, None, None, done=True))
             continue
+        run_started = time.perf_counter()
+        if device.type == 'cuda':
+            torch.cuda.reset_peak_memory_stats(device)
         model, channels_last = build_model(identity, r['state'], device)
         ledger = ledger_dice(r['run_dir'], r['header']['global_step'])
         dataset = dataset_for(identity, args.source, args.data_cache, todo)
         threshold = identity['threshold']
+        bar = progress_bar(len(todo), 0, f"Fold {r['header']['fold']} Predict")
         for index, case in enumerate(todo):
             started = time.perf_counter()
             sample = dataset[index]
@@ -188,10 +223,35 @@ def predict(args):
             save_atomic(output / 'cases' / f'{case}.npz', et_prob=probs[2].astype(np.float16),
                         wt05=np.packbits(hard[0]), tc05=np.packbits(hard[1]), shape=np.array(probs.shape[1:]),
                         meta=np.frombuffer(json.dumps(meta).encode(), dtype=np.uint8))
-            print(f'{name} {index + 1}/{len(todo)} {case} {meta["seconds"]:.1f}s', flush=True)
+            session_seconds += meta['seconds']
+            session_cases += 1
+            bar.update(1)
+        bar.close()
+        peak = torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None
+        remaining = total_cases - sum((output / 'cases' / f'{c}.npz').exists() for q in runs for c in q['identity']['data']['split']['dev'])
+        write(fold_report(fold_label, r, cases, output, peak, time.perf_counter() - run_started,
+                          session_seconds / session_cases * remaining))
         del model
         if device.type == 'cuda':
             torch.cuda.empty_cache()
+
+
+def fold_report(label, run, cases, output, peak, seconds, eta, done=False):
+    """一折的报告块：已预测病例的 0.5 阈值平均 Dice、与训练时验证记录的最大差、显存峰值、用时。"""
+    metas = [load_case(output / 'cases' / f'{c}.npz')['meta'] for c in cases if (output / 'cases' / f'{c}.npz').exists()]
+    means = [np.mean([d for d in m['dice_05'] if d is not None]) for m in metas if any(d is not None for d in m['dice_05'])]
+    gaps = [abs(a - b) for m in metas if m['ledger_dice'] for a, b in zip(m['dice_05'], m['ledger_dice'])
+            if a is not None and b is not None]
+    gap = max(gaps) if gaps else None
+    status = ('[INFO] No training ledger to compare with' if gap is None else
+              f'[WARN] Dice differs from the training ledger by {gap:.4f}' if gap > 1e-4 else
+              '[INFO] Already predicted; matches the training ledger' if done else
+              '[INFO] Dice at 0.5 matches the training ledger')
+    return report_block(label, [('Cases', f'{len(metas)}/{len(cases)}', 'Val Dice', f'{np.mean(means):.4f}' if means else '-'),
+                                ('Ledger Gap', '-' if gap is None else f'{gap:.4f}', 'GPU Peak',
+                                 '-' if done else f'{peak / 2**30:.2f} GiB' if peak is not None else 'CPU'),
+                                ('Model', f"fold {run['header']['fold']}", 'Time', '-' if seconds is None else duration(seconds))],
+                        status, 'ETA -' if eta is None else f'ETA {duration(eta)}')
 
 
 # ---------------------------------------------------------------- 分析
@@ -404,6 +464,7 @@ def analyze(args):
     files = sorted((output / 'cases').glob('*.npz'))
     expected = sum(len(json.loads((Path(h['run_dir']) / 'run.json').read_text())['identity']['data']['split']['dev'])
                    for h in header['runs'])
+    started, bar = time.perf_counter(), progress_bar(len(files), 0, 'Analyze')
     for index, path in enumerate(files):
         done = cache / f'{path.stem}.{key}.json'
         if done.exists():
@@ -413,7 +474,7 @@ def analyze(args):
             tmp = done.with_suffix('.tmp')
             tmp.write_text(json.dumps(result))
             os.replace(tmp, done)
-            print(f'analysis {index + 1}/{len(files)} {path.stem}', flush=True)
+        bar.update(1)
         sweep += result['sweep']
         comps += result['components']
         thresholds.append(result['threshold'])
@@ -423,7 +484,10 @@ def analyze(args):
     text = summarize(sweep, comps, thresholds)
     if len(files) < expected:
         text = f'WARNING: only {len(files)}/{expected} cases predicted so far\n' + text
+    bar.close()
     (output / 'summary.txt').write_text(text + '\n')
+    write(end_block(f'[DONE] Analyzed {len(files)} cases', f'Time {duration(time.perf_counter() - started)}', '',
+                    'see summary.txt'))
     print(text)
 
 

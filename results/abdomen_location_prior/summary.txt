@@ -1,0 +1,27 @@
+test cases: 100; groups: G1, G1b, G2, G3; G1b is G1 with another seed (run-to-run noise); G3 is an upper bound with ground-truth neighbour masks.
+== pancreas
+group  mean Dice  median  failures  (missed / wrong location / Dice<0.5 / false positive)
+G1        0.8093  0.8462         4  (0 / 0 / 4 / 0)
+G1b       0.8103  0.8459         5  (0 / 0 / 5 / 0)
+G2        0.8081  0.8418         5  (0 / 0 / 5 / 0)
+G3        0.8285  0.8508         2  (0 / 0 / 2 / 0)
+G1 failures: 4 cases
+G1b vs G1: rescued 0/4, new failures 1; mean Dice +0.0010 (t p=0.755, Wilcoxon p=0.209); on G1 failures +0.0012
+G2 vs G1: rescued 0/4, new failures 1; mean Dice -0.0013 (t p=0.765, Wilcoxon p=0.108); on G1 failures -0.0431
+G3 vs G1: rescued 3/4, new failures 1; mean Dice +0.0191 (t p=0.00352, Wilcoxon p=0.00175); on G1 failures +0.2337
+
+== gallbladder
+group  mean Dice  median  failures  (missed / wrong location / Dice<0.5 / false positive)
+G1        0.7637  0.8738        12  (0 / 0 / 6 / 6)
+G1b       0.7584  0.8758        16  (0 / 0 / 10 / 6)
+G2        0.7324  0.8659        17  (1 / 0 / 11 / 5)
+G3        0.7943  0.9041        10  (0 / 0 / 3 / 7)
+G1 failures: 12 cases
+G1b vs G1: rescued 2/12, new failures 6; mean Dice -0.0054 (t p=0.405, Wilcoxon p=0.549); on G1 failures +0.0466
+G2 vs G1: rescued 1/12, new failures 6; mean Dice -0.0391 (t p=0.000591, Wilcoxon p=4.64e-07); on G1 failures -0.0730
+G3 vs G1: rescued 4/12, new failures 2; mean Dice +0.0386 (t p=0.000175, Wilcoxon p=6.17e-10); on G1 failures +0.1273
+
+== predicted neighbour maps (anchor model, threshold 0.5)
+split  anchor Dice liver / stomach / spleen  |  target voxels inside a predicted neighbour, mean (cases > 10%)
+train  0.9433 / 0.8137 / 0.9231  |  pancreas 0.0349 (22/200), gallbladder 0.1094 (61/189)
+test   0.9503 / 0.8341 / 0.9312  |  pancreas 0.0244 (7/100), gallbladder 0.1116 (30/93)

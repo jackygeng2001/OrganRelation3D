@@ -458,6 +458,29 @@ def centroid_error_mm(pred, gt, spacing_zyx):
     return float(np.linalg.norm((a - b) * np.array(spacing_zyx)))
 
 
+def anchor_quality(cfg, work, splits, thr):
+    """G2 所用的预测位置图有多准：每例肝/胃/脾的 Dice，以及真实目标器官有多少体素落在某个预测邻近器官里。
+
+    训练病例的位置图来自五折交叉预测，测试病例来自全量锚点模型；真值为空时 Dice 与覆盖比例记为空。
+    """
+    rows = []
+    for split in ('train', 'test'):
+        for c in splits[split]:
+            prob = load_predicted_prior(work / 'prior_predicted' / f'{c}.npz') >= thr
+            label = np.load(work / 'data' / f'{c}.npz')['label']
+            row = dict(case=c, split=split)
+            for i, (organ, value) in enumerate(cfg['anchor_organs'].items()):
+                gt = label == value
+                total = int(gt.sum()) + int(prob[i].sum())
+                row[f'{organ}_dice'] = 2 * float((gt & prob[i]).sum()) / total if gt.any() else None
+            neighbour = prob.any(0)
+            for organ, value in cfg['target_organs'].items():
+                gt = label == value
+                row[f'{organ}_in_neighbour'] = float(neighbour[gt].mean()) if gt.any() else None
+            rows.append(row)
+    return rows
+
+
 def evaluate(cfg, work, splits, groups):
     from scipy import stats
     targets = cfg['target_organs']
@@ -508,6 +531,23 @@ def evaluate(cfg, work, splits, groups):
                                                  failure_cases_mean_diff=float(fail_diff.mean()) if len(fail_diff) else None)
     out = work / 'results'
     out.mkdir(exist_ok=True)
+    anchor_rows = anchor_quality(cfg, work, splits, thr)
+    lines.append('\n== predicted neighbour maps (anchor model, threshold 0.5)')
+    lines.append('split  anchor Dice ' + ' / '.join(cfg['anchor_organs'])
+                 + '  |  target voxels inside a predicted neighbour, mean (cases > 10%)')
+    for split in ('train', 'test'):
+        rs = [r for r in anchor_rows if r['split'] == split]
+        dice = ' / '.join(f"{np.mean([r[f'{a}_dice'] for r in rs if r[f'{a}_dice'] is not None]):.4f}"
+                          for a in cfg['anchor_organs'])
+        cover = []
+        for organ in targets:
+            v = [r[f'{organ}_in_neighbour'] for r in rs if r[f'{organ}_in_neighbour'] is not None]
+            cover.append(f'{organ} {np.mean(v):.4f} ({sum(x > 0.1 for x in v)}/{len(v)})')
+        lines.append(f'{split:<6} {dice}  |  ' + ', '.join(cover))
+    with (out / 'anchor_quality.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(anchor_rows[0]))
+        writer.writeheader()
+        writer.writerows(anchor_rows)
     with (out / 'cases.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()

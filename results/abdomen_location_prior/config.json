@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "status": "exploration_not_paper_protocol",
+ "note": "User-approved 2026-12-07 exploration: do explicit neighbour-organ location maps recover hard small abdominal organs? Three input variants of one network on AMOS22 CT (official training CT 200 for training, official validation CT 100 for testing only). Patch training with sliding-window inference is allowed for this exploration only; it is not the brain-tumour protocol.",
+ "spacing_xyz_mm": [
+  1.5,
+  1.5,
+  3.0
+ ],
+ "hu_window": [
+  -175,
+  250
+ ],
+ "anchor_organs": {
+  "liver": 6,
+  "stomach": 7,
+  "spleen": 1
+ },
+ "target_organs": {
+  "pancreas": 10,
+  "gallbladder": 4
+ },
+ "patch_zyx": [
+  64,
+  128,
+  128
+ ],
+ "batch_size": 2,
+ "foreground_fraction": 0.5,
+ "network": {
+  "channels": [
+   32,
+   64,
+   128,
+   256,
+   320
+  ],
+  "strides": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "num_res_units": 2
+ },
+ "optimizer": {
+  "lr": 0.0003,
+  "weight_decay": 1e-05
+ },
+ "intensity_augmentation": {
+  "scale": 0.1,
+  "shift": 0.1
+ },
+ "anchor": {
+  "epochs": 60,
+  "iterations_per_epoch": 250,
+  "folds": 5
+ },
+ "target": {
+  "epochs": 150,
+  "iterations_per_epoch": 250
+ },
+ "seeds": {
+  "main": 20261207,
+  "repeat": 20261208
+ },
+ "inference": {
+  "overlap": 0.5,
+  "sw_batch_size": 2,
+  "threshold": 0.5
+ },
+ "evaluation": {
+  "low_dice": 0.5
+ },
+ "groups": {
+  "G1": {
+   "inputs": "ct",
+   "seed": "main",
+   "meaning": "CT only"
+  },
+  "G1b": {
+   "inputs": "ct",
+   "seed": "repeat",
+   "meaning": "CT only, second seed: run-to-run noise"
+  },
+  "G2": {
+   "inputs": "ct+predicted_prior",
+   "seed": "main",
+   "meaning": "CT + neighbour-organ probabilities from the anchor model (out-of-fold for training cases)"
+  },
+  "G3": {
+   "inputs": "ct+ground_truth_prior",
+   "seed": "main",
+   "meaning": "CT + ground-truth neighbour-organ masks (upper bound only)"
+  }
+ }
+}

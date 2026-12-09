@@ -1,5 +1,6 @@
 """腹部位置图实验：全部阶段在合成 CT 上跑通；中断续跑与不中断逐位一致；评估分类正确（CPU）。"""
 import contextlib
+import csv
 import importlib.util
 import io
 import json
@@ -92,8 +93,17 @@ class AbdomenTests(unittest.TestCase):
             if line.startswith(('====', '----', '[Epoch', '[DONE]')):
                 self.assertEqual(len(line), 64, line)
         text = (whole / 'results' / 'summary.txt').read_text()
-        for value in ('== pancreas', '== gallbladder', 'G2 vs G1: rescued', 'G3 vs G1', 'G1b vs G1'):
+        for value in ('== pancreas', '== gallbladder', 'G2 vs G1: rescued', 'G3 vs G1', 'G1b vs G1',
+                      '== predicted neighbour maps', 'train  ', 'test   '):
             self.assertIn(value, text)
+        with (whole / 'results' / 'anchor_quality.csv').open() as stream:
+            anchor = list(csv.DictReader(stream))
+        self.assertEqual(len(anchor), 9)  # 6 个训练病例 + 3 个测试病例
+        self.assertEqual({r['split'] for r in anchor}, {'train', 'test'})
+        for r in anchor:
+            for organ in ('liver', 'stomach', 'spleen'):
+                if r[f'{organ}_dice']:
+                    self.assertTrue(0.0 <= float(r[f'{organ}_dice']) <= 1.0)
         # 中断续跑：第一个锚点模型只训练 1 轮就停，再执行同一条命令补完，结果与不中断逐位一致
         status, _, err = self.call(broken, '--stop-after-epochs', 1)
         self.assertEqual(status, 0, err)

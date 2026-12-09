@@ -1,0 +1,167 @@
+{
+ "pancreas/G1": {
+  "mean": 0.809324599341856,
+  "median": 0.8461911171002228,
+  "failures": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 4,
+   "false_positive": 0
+  }
+ },
+ "pancreas/G1b": {
+  "mean": 0.8103006439807113,
+  "median": 0.8458738960130309,
+  "failures": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 5,
+   "false_positive": 0
+  }
+ },
+ "pancreas/G2": {
+  "mean": 0.8080740612709856,
+  "median": 0.8418097980700923,
+  "failures": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 5,
+   "false_positive": 0
+  }
+ },
+ "pancreas/G3": {
+  "mean": 0.828453815240098,
+  "median": 0.8508044017902361,
+  "failures": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 2,
+   "false_positive": 0
+  }
+ },
+ "pancreas/G1b_vs_G1": {
+  "rescued": [],
+  "new_failures": [
+   "amos_0346"
+  ],
+  "mean_diff": 0.0009760446388551899,
+  "t_p": 0.7550318856910622,
+  "wilcoxon_p": 0.20948291004363828,
+  "failure_cases_mean_diff": 0.0012456561140764336
+ },
+ "pancreas/G2_vs_G1": {
+  "rescued": [],
+  "new_failures": [
+   "amos_0346"
+  ],
+  "mean_diff": -0.00125053807087052,
+  "t_p": 0.764796494278488,
+  "wilcoxon_p": 0.1083403464685038,
+  "failure_cases_mean_diff": -0.043066922704789914
+ },
+ "pancreas/G3_vs_G1": {
+  "rescued": [
+   "amos_0056",
+   "amos_0356",
+   "amos_0373"
+  ],
+  "new_failures": [
+   "amos_0346"
+  ],
+  "mean_diff": 0.01912921589824194,
+  "t_p": 0.003519127222611692,
+  "wilcoxon_p": 0.001754765772842015,
+  "failure_cases_mean_diff": 0.23374548246796284
+ },
+ "gallbladder/G1": {
+  "mean": 0.7637375734397711,
+  "median": 0.8738306548332934,
+  "failures": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 6,
+   "false_positive": 6
+  }
+ },
+ "gallbladder/G1b": {
+  "mean": 0.7583747102978146,
+  "median": 0.8758119984715322,
+  "failures": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 10,
+   "false_positive": 6
+  }
+ },
+ "gallbladder/G2": {
+  "mean": 0.7324290063249757,
+  "median": 0.865905097641181,
+  "failures": {
+   "missed": 1,
+   "wrong_location": 0,
+   "low_dice": 11,
+   "false_positive": 5
+  }
+ },
+ "gallbladder/G3": {
+  "mean": 0.7943262497665077,
+  "median": 0.9040956139553586,
+  "failures": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 3,
+   "false_positive": 7
+  }
+ },
+ "gallbladder/G1b_vs_G1": {
+  "rescued": [
+   "amos_0041",
+   "amos_0310"
+  ],
+  "new_failures": [
+   "amos_0106",
+   "amos_0194",
+   "amos_0208",
+   "amos_0293",
+   "amos_0311",
+   "amos_0352"
+  ],
+  "mean_diff": -0.00536286314195656,
+  "t_p": 0.4054035288800446,
+  "wilcoxon_p": 0.5487432720433767,
+  "failure_cases_mean_diff": 0.04655389538720628
+ },
+ "gallbladder/G2_vs_G1": {
+  "rescued": [
+   "amos_0191"
+  ],
+  "new_failures": [
+   "amos_0085",
+   "amos_0106",
+   "amos_0132",
+   "amos_0194",
+   "amos_0208",
+   "amos_0293"
+  ],
+  "mean_diff": -0.03910180766009912,
+  "t_p": 0.0005909914886538433,
+  "wilcoxon_p": 4.6441147996644043e-07,
+  "failure_cases_mean_diff": -0.07297683175588587
+ },
+ "gallbladder/G3_vs_G1": {
+  "rescued": [
+   "amos_0041",
+   "amos_0218",
+   "amos_0287",
+   "amos_0310"
+  ],
+  "new_failures": [
+   "amos_0070",
+   "amos_0106"
+  ],
+  "mean_diff": 0.03861217379912567,
+  "t_p": 0.00017528363529429797,
+  "wilcoxon_p": 6.16679446173072e-10,
+  "failure_cases_mean_diff": 0.12726466565219255
+ }
+}

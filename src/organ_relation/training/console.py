@@ -8,6 +8,7 @@
 - 早停时一块 STOP 报告；进度条只在终端显示、不留在输出里。
 按步运行的开发配置（无每轮验证）每 console_every_steps 步输出一行。
 任何显示错误只会关闭控制台，训练照常进行。
+排版函数（checklist、report_block、end_block、progress_bar、write）供各实验脚本共用，保证终端格式一致。
 """
 from functools import wraps
 import math
@@ -48,6 +49,48 @@ def report_row(head, left_key, left_value, right_key, right_value):
     """报告的一行：[Epoch] 悬挂缩进 | 左栏（键 10 宽，值 10 宽）| 右栏（键 8 宽，值靠右对齐到第 WIDTH 列）。"""
     prefix = f'{head:<16}| {left_key:<10} : {fit(left_value, 10):<10} | {right_key:<8} : '
     return prefix + fit(right_value, WIDTH - len(prefix)).rjust(WIDTH - len(prefix))
+
+
+def checklist(items, *, title='Pre-flight Checklist', started='[Training Started]'):
+    """启动检查清单：每项一行 `[INFO] 键 : 值`，64 列；started 为 None 时不加开始标记。主训练与各实验脚本共用。"""
+    lines = [rule('='), title.center(WIDTH).rstrip(), rule('-')]
+    lines += [fit(f'[INFO] {key:<10} : {value}') for key, value in items]
+    lines.append(rule('='))
+    if started:
+        lines += ['', started, '']
+    return '\n'.join(lines)
+
+
+def report_block(head, rows, status, right):
+    """每轮（或每阶段）报告：上下 `=`，三行 (左键, 左值, 右键, 右值) 且 head 悬挂在第一行，`-` 分隔后一行状态与右端信息。"""
+    lines = [rule('=')]
+    lines += [report_row(head if i == 0 else '', *row) for i, row in enumerate(rows)]
+    lines += [rule('-'), spread(status, right), rule('='), '']
+    return '\n'.join(lines)
+
+
+def end_block(top, top_right, bottom='', bottom_right=''):
+    """结束块（STOP、DONE 等）：上下 `=`，两行左说明、右端信息。"""
+    return '\n'.join([rule('='), spread(top, top_right), spread(bottom, bottom_right), rule('='), ''])
+
+
+def progress_bar(total, initial=0, desc='', stream=None):
+    """终端进度条：只在交互终端显示、结束后不留在输出里。
+    只用 ASCII 字符画进度条：中文环境的终端常把方块字符按双宽显示，行宽超过终端后换行，
+    回车只能回到最后一行开头，进度条就会叠成乱码。宽度比终端窄一列，最多 100 列。"""
+    import shutil
+    from tqdm import tqdm
+    stream = sys.stdout if stream is None else stream
+    width = min(100, shutil.get_terminal_size((WIDTH + 1, 24)).columns - 1)
+    return tqdm(total=total, initial=initial, desc=desc, file=stream,
+                disable=not stream.isatty(), leave=False, ncols=width, ascii=' =',
+                bar_format='{desc} {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt}{postfix}')
+
+
+def write(message, stream=None):
+    """经 tqdm 写出，不打断正在显示的进度条。"""
+    from tqdm import tqdm
+    tqdm.write(message, file=sys.stdout if stream is None else stream)
 
 
 def _gib(value):
@@ -112,14 +155,10 @@ class TrainingConsole:
         self.patience, self.min_epochs = None, 0
 
     def _bar(self, total, initial, desc):
-        from tqdm import tqdm
-        return tqdm(total=total, initial=initial, desc=desc, file=self.stream,
-                    disable=not self.stream.isatty(), leave=False, dynamic_ncols=True,
-                    bar_format='{desc} {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt} {postfix}')
+        return progress_bar(total, initial, desc, self.stream)
 
     def _write(self, message):
-        from tqdm import tqdm
-        tqdm.write(message, file=self.stream)
+        write(message, self.stream)
 
     def _label(self, text):
         return f'Fold {self.fold} {text}' if self.fold else text
@@ -185,10 +224,7 @@ class TrainingConsole:
         ]
         if resume:
             items.append(('Next Case', next_case))
-        lines = [rule('='), 'Pre-flight Checklist'.center(WIDTH).rstrip(), rule('-')]
-        lines += [fit(f'[INFO] {key:<10} : {value}') for key, value in items]
-        lines += [rule('='), '', 'Training Started'.center(WIDTH).rstrip(), '']
-        self._write('\n'.join(lines))
+        self._write(checklist(items))
         if self.global_bar:
             self.train_bar = self._bar(total, state['global_step'], self._label('Train'))
 
@@ -206,7 +242,9 @@ class TrainingConsole:
         if peak is not None:
             self.epoch_peak = peak if self.epoch_peak is None else max(self.epoch_peak, peak)
         if self.train_bar is not None:
-            self.train_bar.set_postfix_str(f"loss={row['total_loss']:.3f} ETA={duration(row['progress']['eta_seconds'])}",
+            # 进度条的 ETA 是本轮剩余时间；整个训练的 ETA 在每轮报告里
+            epoch_eta = row['progress'].get('epoch_eta_seconds')
+            self.train_bar.set_postfix_str(f"loss {row['total_loss']:.3f} ETA {duration(epoch_eta) if epoch_eta else '-'}",
                                            refresh=False)
             self.train_bar.update(1)
         if self.console_every_steps and row['global_step'] % self.console_every_steps == 0:
@@ -233,14 +271,10 @@ class TrainingConsole:
         dice_key = 'Mon Dice' if phase == 'train_monitor' else 'Val Dice'
         loss = f'{self.epoch_loss:.4f}' if self.epoch_loss is not None else '-'
         seconds = time.monotonic() - self.epoch_clock
-        lines = [rule('='),
-                 report_row(head, 'Train Loss', loss, dice_key, '-' if dice is None else f'{dice:.4f}'),
-                 report_row('', 'Lr', f"{row['lr']:.2e}", 'GPU Peak', _gib(self.epoch_peak)),
-                 report_row('', 'Fold', self.fold or '-', 'Time', duration(seconds)),
-                 rule('-'),
-                 spread(status, f"ETA {duration(row['progress']['eta_seconds'])}"),
-                 rule('='), '']
-        self._write('\n'.join(lines))
+        self._write(report_block(head, [('Train Loss', loss, dice_key, '-' if dice is None else f'{dice:.4f}'),
+                                        ('Lr', f"{row['lr']:.2e}", 'GPU Peak', _gib(self.epoch_peak)),
+                                        ('Fold', self.fold or '-', 'Time', duration(seconds))],
+                                 status, f"ETA {duration(row['progress']['eta_seconds'])}"))
         self.epoch_loss = self.epoch_peak = None
         self.epoch_clock = time.monotonic()
 
@@ -288,20 +322,16 @@ class TrainingConsole:
 
     @_presentation
     def early_stop(self, state):
-        self._write('\n'.join([
-            rule('='),
-            spread(f"[STOP] Early stopping at epoch {state['last_validation_epoch']}", f'Fold {self.fold or "-"}'),
-            spread(f"       Best Val Dice {state['best_metric']:.4f} @ epoch {state['best_epoch']}",
-                   f'Train {duration(self.trained_seconds)}'),
-            rule('='), '']))
+        self._write(end_block(f"[STOP] Early stopping at epoch {state['last_validation_epoch']}", f'Fold {self.fold or "-"}',
+                              f"       Best Val Dice {state['best_metric']:.4f} @ epoch {state['best_epoch']}",
+                              f'Train {duration(self.trained_seconds)}'))
 
     @_presentation
     def finish(self):
         if self.last is not None and self.last['global_step'] >= self.total:
-            self._write('\n'.join([rule('='), spread(f'[DONE] Reached the maximum of {self.epochs} epochs'
-                                                     if self.epoch_mode else f'[DONE] Reached {self.total} steps',
-                                                     f'Fold {self.fold or "-"}'),
-                                   spread('', f'Train {duration(self.trained_seconds)}'), rule('='), '']))
+            self._write(end_block(f'[DONE] Reached the maximum of {self.epochs} epochs'
+                                  if self.epoch_mode else f'[DONE] Reached {self.total} steps',
+                                  f'Fold {self.fold or "-"}', '', f'Train {duration(self.trained_seconds)}'))
 
     @_presentation
     def close(self):

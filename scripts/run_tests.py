@@ -16,8 +16,8 @@ SUITES = {
     'training': ('training', 'monitoring', 'epoch_protocol', 'training_cadence', 'auto_resume',
                  'brats_overfit', 'brats_diagnose', 'brats_relation_probe', 'run_experiment', 'prefetch',
                  'scheduler', 'run_queue'),
-    # 探索实验：腹部位置图（AMOS CT）
-    'exploration': ('abdomen_location_prior',),
+    # 探索实验：腹部位置图、腹部关系推理四组（AMOS CT）
+    'exploration': ('abdomen_location_prior', 'abdomen_relation'),
 }
 
 

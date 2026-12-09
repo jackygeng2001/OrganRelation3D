@@ -192,9 +192,10 @@ class DualReceptiveField(nn.Module):
 class BrainEncoder(nn.Module):
     channels = (32, 64, 128, 256)
 
-    def __init__(self, *, bias, dual_receptive_field=True):
+    def __init__(self, *, bias, dual_receptive_field=True, in_channels=4):
         super().__init__()
-        self.stem = nn.Sequential(unit(4, 32, bias=bias), unit(32, 32, bias=bias))
+        # in_channels：BraTS 为四个模态（缺省）；腹部 CT 探索实验为 1。
+        self.stem = nn.Sequential(unit(in_channels, 32, bias=bias), unit(32, 32, bias=bias))
         block = DualReceptiveField if dual_receptive_field else (lambda b, bias: unit(b, b, bias=bias))
         self.stages = nn.ModuleList(nn.Sequential(unit(a,b,stride=2,bias=bias), block(b,bias=bias))
                                    for a,b in zip(self.channels[:-1], self.channels[1:]))
@@ -207,11 +208,12 @@ class BrainEncoder(nn.Module):
 
 
 def scale_descriptor(zK, nodes, last_alpha):
-    """[WT,TC,ET] receivers; sender slots ascending, last PRE-update gates."""
-    if zK.ndim != 3 or zK.shape[1:] != (3,256) or last_alpha.shape != (zK.shape[0],3,3):
-        raise ValueError('expected three 256-dimensional nodes and [B,3,3] gates')
-    incoming = torch.stack([last_alpha[:, [i for i in range(3) if i != j], j] for j in range(3)], 1)
-    identity = torch.eye(3,device=zK.device,dtype=zK.dtype).unsqueeze(0).expand(zK.shape[0],-1,-1)
+    """[WT,TC,ET] receivers (or N nodes in caller order); sender slots ascending, last PRE-update gates."""
+    n = zK.shape[1] if zK.ndim == 3 else 0
+    if zK.ndim != 3 or n < 2 or zK.shape[2] != 256 or last_alpha.shape != (zK.shape[0],n,n):
+        raise ValueError('expected N>=2 256-dimensional nodes and [B,N,N] gates')
+    incoming = torch.stack([last_alpha[:, [i for i in range(n) if i != j], j] for j in range(n)], 1)
+    identity = torch.eye(n,device=zK.device,dtype=zK.dtype).unsqueeze(0).expand(zK.shape[0],-1,-1)
     return torch.cat((zK,nodes.centroid,nodes.size,nodes.confidence,incoming,identity), -1)
 
 
@@ -281,17 +283,18 @@ class ProjectedRegionQuery(NodeToSpace):
 class BrainDecoder(nn.Module):
     scale_order = (2,1,0)
 
-    def __init__(self, *, bias, align_corners):
+    def __init__(self, *, bias, align_corners, node_count=3):
         super().__init__()
         self.align_corners = align_corners
-        self.scale_mlp = nn.Sequential(nn.Linear(266,64),nn.LeakyReLU(.01),nn.Linear(64,3))
-        self.queries = nn.ModuleList(ProjectedRegionQuery(256,key_channels=c,node_count=3,
+        # 尺度描述：z(256) + 质心 3 + 大小 1 + 置信度 1 + 入边 N-1 + 节点身份 N；N = 3 时为 266（原方法）。
+        self.scale_mlp = nn.Sequential(nn.Linear(260 + 2 * node_count,64),nn.LeakyReLU(.01),nn.Linear(64,3))
+        self.queries = nn.ModuleList(ProjectedRegionQuery(256,key_channels=c,node_count=node_count,
             attention_channels=32,content_channels=32) for c in (128,64,32))
         self.skip_projection = nn.ModuleList(nn.Conv3d(32,c,1,bias=False) for c in (128,64,32))
         self.eta = nn.Parameter(torch.full((3,),1e-3))
         self.up = nn.ModuleList(ProjectThenUpsample(a,b,bias=bias) for a,b in ((256,128),(128,64),(64,32)))
         self.fuse = nn.ModuleList(nn.Sequential(unit(2*c,c,bias=bias),unit(c,c,bias=bias)) for c in (128,64,32))
-        self.head = nn.Conv3d(32,3,1,bias=bias)
+        self.head = nn.Conv3d(32,node_count,1,bias=bias)
 
     def forward(self, deepest, features, zK, nodes, last_alpha, *, diagnostics=False):
         weights = self.scale_mlp(scale_descriptor(zK,nodes,last_alpha)).softmax(-1)
@@ -322,12 +325,12 @@ class PlainDecoder(nn.Module):
     queries or scale weights (enhanced skip := skip)."""
     scale_order = BrainDecoder.scale_order
 
-    def __init__(self, *, bias, align_corners):
+    def __init__(self, *, bias, align_corners, out_channels=3):
         super().__init__()
         self.align_corners = align_corners
         self.up = nn.ModuleList(ProjectThenUpsample(a,b,bias=bias) for a,b in ((256,128),(128,64),(64,32)))
         self.fuse = nn.ModuleList(nn.Sequential(unit(2*c,c,bias=bias),unit(c,c,bias=bias)) for c in (128,64,32))
-        self.head = nn.Conv3d(32,3,1,bias=bias)
+        self.head = nn.Conv3d(32,out_channels,1,bias=bias)
 
     def forward(self, deepest, features):
         decoded = deepest

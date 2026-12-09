@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "exploration_not_paper_protocol",
+  "note": "User-requested 2026-12-09 exploration: does the relation method (with contours re-estimated every round) help abdominal organs? Four arms of one whole-volume network on AMOS22 CT (official training CT 200 for training, official validation CT 100 for testing only), one run each: unet (plain U-Net baseline), no_relation (dual-receptive-field encoder + region nodes + presence gate, no message passing), fixed (message passing on contours fixed by the coarse head, i.e. the original method), contour (each round turns the node vectors back into contours, re-pools them into vectors and passes messages again). Independent sigmoid per organ with BCE + Dice; no nested output or hierarchy loss (abdominal organs are not nested). Spacing 2x2x4 mm chosen by the user so whole volumes fit in 24 GB. Development choices, not tuned.",
+  "spacing_xyz_mm": [2.0, 2.0, 4.0],
+  "hu_window": [-175, 250],
+  "organs": {"liver": 6, "spleen": 1, "stomach": 7, "gallbladder": 4, "pancreas": 10},
+  "crop": {"kind": "body_bbox", "multiple_of": 8},
+  "model": {
+    "relation_channels": 64,
+    "rounds": 10,
+    "attention_channels": 32,
+    "content_channels": 32,
+    "contour_channels": 32,
+    "presence_hidden": 64,
+    "presence_bias_init": 4.0,
+    "epsilon": 1e-06,
+    "gamma_init": 0.1,
+    "conv_bias": true,
+    "coarse_bias": true,
+    "fusion_bias": true,
+    "align_corners": false
+  },
+  "loss": {"epsilon": 1e-06, "lambda_c": 0.5, "lambda_presence": 0.5, "lambda_contour": 0.5},
+  "optimizer": {"lr": 0.0003, "weight_decay": 0, "betas": [0.9, 0.999], "eps": 1e-08},
+  "training": {
+    "epochs": 80,
+    "min_lr": 1e-06,
+    "seed": 20261209,
+    "mixed_precision": "bfloat16",
+    "intensity_augmentation": {"scale": 0.1, "shift": 0.1}
+  },
+  "threshold": 0.5,
+  "evaluation": {"low_dice": 0.5},
+  "arms": {
+    "unet": "plain U-Net encoder and decoder; coarse head as auxiliary supervision only",
+    "no_relation": "dual-receptive-field encoder, region nodes from the coarse head, node writeback and decoder queries, presence gate; no message passing",
+    "fixed": "no_relation + complete-graph message passing (LayerNorm states, zero-initialised residual readout) for the configured rounds on the coarse contours",
+    "contour": "fixed + every round turns the updated node vectors into 1/4-resolution contours, supervises them, re-pools node vectors and geometry from them, and passes messages again"
+  }
+}

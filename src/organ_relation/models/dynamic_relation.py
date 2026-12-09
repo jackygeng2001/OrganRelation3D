@@ -277,11 +277,7 @@ class DynamicRelation(nn.Module):
         z = self.initial_state(z0, extra)
         history = []
         for _ in range(self.rounds):
-            alpha = self._edge_weights(z, centroid, size, confidence)
-            message = self._aggregate_messages(z, alpha)
-            z = self.gru(message, z)  # One new tensor for all nodes; no in-place node updates.
-            if not torch.isfinite(z).all():
-                raise ValueError('relation update produced non-finite semantic states')
+            alpha, message, z = self.step(z, centroid, size, confidence)
             if return_diagnostics:
                 history.append(RelationRound(alpha, message, z))
         containment = self.containment_logits(z, centroid, size, confidence) if self.containment else None
@@ -290,6 +286,21 @@ class DynamicRelation(nn.Module):
         if return_last_edges:
             return RelationState(z, alpha, containment)
         return RelationResult(z, tuple(history)) if return_diagnostics else z
+
+    def step(self, z: Tensor, centroid: Tensor, size: Tensor, confidence: Tensor, *, edge_scale: float = 1.0):
+        """一轮（式 12–16）：由当前状态与几何量算边权、按接收端汇总消息、GRU 同步更新全部节点。
+
+        返回 (alpha, message, z_next)。_run 的每一轮就是这一步；腹部探索实验在每轮之间更新几何量时逐轮调用它。
+        edge_scale 只供只读探针使用（0 = "边权置 0"），缺省 1 时计算与原来完全相同。
+        """
+        alpha = self._edge_weights(z, centroid, size, confidence)
+        if edge_scale != 1.0:
+            alpha = alpha * edge_scale
+        message = self._aggregate_messages(z, alpha)
+        z = self.gru(message, z)  # One new tensor for all nodes; no in-place node updates.
+        if not torch.isfinite(z).all():
+            raise ValueError('relation update produced non-finite semantic states')
+        return alpha, message, z
 
     def containment_logits(self, h: Tensor, centroid: Tensor, size: Tensor, confidence: Tensor) -> Tensor:
         """WT→TC、TC→ET 两条边的读出，由末轮之后的 h(K) 与几何量经独立 MLP 得到。

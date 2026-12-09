@@ -70,8 +70,11 @@ def report_block(head, rows, status, right):
 
 
 def end_block(top, top_right, bottom='', bottom_right=''):
-    """结束块（STOP、DONE 等）：上下 `=`，两行左说明、右端信息。"""
-    return '\n'.join([rule('='), spread(top, top_right), spread(bottom, bottom_right), rule('='), ''])
+    """结束块（STOP、DONE、INFO 等）：上下 `=`，一到两行左说明、右端信息；第二行都为空时省略。"""
+    lines = [rule('='), spread(top, top_right)]
+    if bottom or bottom_right:
+        lines.append(spread(bottom, bottom_right))
+    return '\n'.join(lines + [rule('='), ''])
 
 
 def progress_bar(total, initial=0, desc='', stream=None):

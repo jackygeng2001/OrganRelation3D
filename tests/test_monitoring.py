@@ -152,6 +152,9 @@ class MonitoringTests(unittest.TestCase):
         self.assertTrue(lines[1].endswith(' 12.34 GiB'))
         self.assertTrue(lines[4].startswith('[SAVE] Best') and lines[4].endswith('  ETA 3h12m'))
         self.assertTrue(lines[5].endswith('...  ETA 3h12m'))
+        from organ_relation.training.console import end_block
+        self.assertEqual(len(end_block('[INFO] x', 'Fold 1').splitlines()), 3)  # 第二行为空时省略
+        self.assertEqual(len(end_block('[DONE] x', 'Fold 1', '', 'Train 1s').splitlines()), 4)
         self.assertEqual(len({line.index('|', 10) for line in lines[:3]}), 1)  # 悬挂缩进：各行竖线对齐
 
     def test_tqdm_tty_and_redirected_output_flags(self):

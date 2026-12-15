@@ -328,7 +328,7 @@ def train_arm(arm, cfg, work, cases, device, stop_after=None):
                 raise RuntimeError(f'{arm}: non-finite loss at epoch {epoch + 1}, case {cases[index]}')
             loss.backward()
             optimizer.step()
-            losses.append(float(loss))
+            losses.append(float(loss.detach()))
             for k, v in parts.items():
                 parts_sum[k] = parts_sum.get(k, 0.0) + v
             per_step = (time.perf_counter() - started) / (it + 1)

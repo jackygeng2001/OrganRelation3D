@@ -15,7 +15,7 @@ SUITES = {
     # 训练引擎：续训、checkpoint、观测层、epoch 协议、入口
     'training': ('training', 'monitoring', 'epoch_protocol', 'training_cadence', 'auto_resume',
                  'brats_overfit', 'brats_diagnose', 'brats_relation_probe', 'run_experiment', 'prefetch',
-                 'scheduler', 'run_queue'),
+                 'scheduler', 'run_queue', 'brats_refine_oracle'),
 }
 
 

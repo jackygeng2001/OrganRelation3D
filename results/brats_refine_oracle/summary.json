@@ -1,0 +1,1628 @@
+{
+ "r2": {
+  "part1": {
+   "cases": 285,
+   "no_et": 27,
+   "keep": 0.7139903373374525,
+   "oracle": 0.7946920917234175,
+   "own": 0.7139903373374525,
+   "rules": {
+    "volume threshold": {
+     "et_dice": 0.7445413997596293,
+     "share_of_oracle": 0.3785675126226249,
+     "fp_cleared": 15,
+     "true_et_cleared": 18
+    },
+    "logistic: volume features": {
+     "et_dice": 0.767583637547245,
+     "share_of_oracle": 0.6640908939039499,
+     "fp_cleared": 19,
+     "true_et_cleared": 14
+    },
+    "logistic: method content only": {
+     "et_dice": 0.7561469529846339,
+     "share_of_oracle": 0.522375454758551,
+     "fp_cleared": 16,
+     "true_et_cleared": 14
+    },
+    "logistic: volume + method content": {
+     "et_dice": 0.7657578573300442,
+     "share_of_oracle": 0.6414670955603747,
+     "fp_cleared": 18,
+     "true_et_cleared": 13
+    }
+   },
+   "method_vs_volume": {
+    "diff": -0.001825780217200812,
+    "p": 0.4652088184521418,
+    "share": -0.02262379834357527,
+    "verdict": "not useful"
+   },
+   "cases_list": [
+    "Brats18_2013_0_1",
+    "Brats18_2013_10_1",
+    "Brats18_2013_11_1",
+    "Brats18_2013_12_1",
+    "Brats18_2013_13_1",
+    "Brats18_2013_14_1",
+    "Brats18_2013_15_1",
+    "Brats18_2013_16_1",
+    "Brats18_2013_17_1",
+    "Brats18_2013_18_1",
+    "Brats18_2013_19_1",
+    "Brats18_2013_1_1",
+    "Brats18_2013_20_1",
+    "Brats18_2013_21_1",
+    "Brats18_2013_22_1",
+    "Brats18_2013_23_1",
+    "Brats18_2013_24_1",
+    "Brats18_2013_25_1",
+    "Brats18_2013_26_1",
+    "Brats18_2013_27_1",
+    "Brats18_2013_28_1",
+    "Brats18_2013_29_1",
+    "Brats18_2013_2_1",
+    "Brats18_2013_3_1",
+    "Brats18_2013_4_1",
+    "Brats18_2013_5_1",
+    "Brats18_2013_6_1",
+    "Brats18_2013_7_1",
+    "Brats18_2013_8_1",
+    "Brats18_2013_9_1",
+    "Brats18_CBICA_AAB_1",
+    "Brats18_CBICA_AAG_1",
+    "Brats18_CBICA_AAL_1",
+    "Brats18_CBICA_AAP_1",
+    "Brats18_CBICA_ABB_1",
+    "Brats18_CBICA_ABE_1",
+    "Brats18_CBICA_ABM_1",
+    "Brats18_CBICA_ABN_1",
+    "Brats18_CBICA_ABO_1",
+    "Brats18_CBICA_ABY_1",
+    "Brats18_CBICA_ALN_1",
+    "Brats18_CBICA_ALU_1",
+    "Brats18_CBICA_ALX_1",
+    "Brats18_CBICA_AME_1",
+    "Brats18_CBICA_AMH_1",
+    "Brats18_CBICA_ANG_1",
+    "Brats18_CBICA_ANI_1",
+    "Brats18_CBICA_ANP_1",
+    "Brats18_CBICA_ANZ_1",
+    "Brats18_CBICA_AOD_1",
+    "Brats18_CBICA_AOH_1",
+    "Brats18_CBICA_AOO_1",
+    "Brats18_CBICA_AOP_1",
+    "Brats18_CBICA_AOZ_1",
+    "Brats18_CBICA_APR_1",
+    "Brats18_CBICA_APY_1",
+    "Brats18_CBICA_APZ_1",
+    "Brats18_CBICA_AQA_1",
+    "Brats18_CBICA_AQD_1",
+    "Brats18_CBICA_AQG_1",
+    "Brats18_CBICA_AQJ_1",
+    "Brats18_CBICA_AQN_1",
+    "Brats18_CBICA_AQO_1",
+    "Brats18_CBICA_AQP_1",
+    "Brats18_CBICA_AQQ_1",
+    "Brats18_CBICA_AQR_1",
+    "Brats18_CBICA_AQT_1",
+    "Brats18_CBICA_AQU_1",
+    "Brats18_CBICA_AQV_1",
+    "Brats18_CBICA_AQY_1",
+    "Brats18_CBICA_AQZ_1",
+    "Brats18_CBICA_ARF_1",
+    "Brats18_CBICA_ARW_1",
+    "Brats18_CBICA_ARZ_1",
+    "Brats18_CBICA_ASA_1",
+    "Brats18_CBICA_ASE_1",
+    "Brats18_CBICA_ASG_1",
+    "Brats18_CBICA_ASH_1",
+    "Brats18_CBICA_ASK_1",
+    "Brats18_CBICA_ASN_1",
+    "Brats18_CBICA_ASO_1",
+    "Brats18_CBICA_ASU_1",
+    "Brats18_CBICA_ASV_1",
+    "Brats18_CBICA_ASW_1",
+    "Brats18_CBICA_ASY_1",
+    "Brats18_CBICA_ATB_1",
+    "Brats18_CBICA_ATD_1",
+    "Brats18_CBICA_ATF_1",
+    "Brats18_CBICA_ATP_1",
+    "Brats18_CBICA_ATV_1",
+    "Brats18_CBICA_ATX_1",
+    "Brats18_CBICA_AUN_1",
+    "Brats18_CBICA_AUQ_1",
+    "Brats18_CBICA_AUR_1",
+    "Brats18_CBICA_AVG_1",
+    "Brats18_CBICA_AVJ_1",
+    "Brats18_CBICA_AVV_1",
+    "Brats18_CBICA_AWG_1",
+    "Brats18_CBICA_AWH_1",
+    "Brats18_CBICA_AWI_1",
+    "Brats18_CBICA_AXJ_1",
+    "Brats18_CBICA_AXL_1",
+    "Brats18_CBICA_AXM_1",
+    "Brats18_CBICA_AXN_1",
+    "Brats18_CBICA_AXO_1",
+    "Brats18_CBICA_AXQ_1",
+    "Brats18_CBICA_AXW_1",
+    "Brats18_CBICA_AYA_1",
+    "Brats18_CBICA_AYI_1",
+    "Brats18_CBICA_AYU_1",
+    "Brats18_CBICA_AYW_1",
+    "Brats18_CBICA_AZD_1",
+    "Brats18_CBICA_AZH_1",
+    "Brats18_CBICA_BFB_1",
+    "Brats18_CBICA_BFP_1",
+    "Brats18_CBICA_BHB_1",
+    "Brats18_CBICA_BHK_1",
+    "Brats18_CBICA_BHM_1",
+    "Brats18_TCIA01_131_1",
+    "Brats18_TCIA01_147_1",
+    "Brats18_TCIA01_150_1",
+    "Brats18_TCIA01_180_1",
+    "Brats18_TCIA01_186_1",
+    "Brats18_TCIA01_190_1",
+    "Brats18_TCIA01_201_1",
+    "Brats18_TCIA01_203_1",
+    "Brats18_TCIA01_221_1",
+    "Brats18_TCIA01_231_1",
+    "Brats18_TCIA01_235_1",
+    "Brats18_TCIA01_335_1",
+    "Brats18_TCIA01_378_1",
+    "Brats18_TCIA01_390_1",
+    "Brats18_TCIA01_401_1",
+    "Brats18_TCIA01_411_1",
+    "Brats18_TCIA01_412_1",
+    "Brats18_TCIA01_425_1",
+    "Brats18_TCIA01_429_1",
+    "Brats18_TCIA01_448_1",
+    "Brats18_TCIA01_460_1",
+    "Brats18_TCIA01_499_1",
+    "Brats18_TCIA02_117_1",
+    "Brats18_TCIA02_118_1",
+    "Brats18_TCIA02_135_1",
+    "Brats18_TCIA02_151_1",
+    "Brats18_TCIA02_168_1",
+    "Brats18_TCIA02_171_1",
+    "Brats18_TCIA02_179_1",
+    "Brats18_TCIA02_198_1",
+    "Brats18_TCIA02_208_1",
+    "Brats18_TCIA02_222_1",
+    "Brats18_TCIA02_226_1",
+    "Brats18_TCIA02_274_1",
+    "Brats18_TCIA02_283_1",
+    "Brats18_TCIA02_290_1",
+    "Brats18_TCIA02_300_1",
+    "Brats18_TCIA02_309_1",
+    "Brats18_TCIA02_314_1",
+    "Brats18_TCIA02_321_1",
+    "Brats18_TCIA02_322_1",
+    "Brats18_TCIA02_331_1",
+    "Brats18_TCIA02_368_1",
+    "Brats18_TCIA02_370_1",
+    "Brats18_TCIA02_374_1",
+    "Brats18_TCIA02_377_1",
+    "Brats18_TCIA02_394_1",
+    "Brats18_TCIA02_430_1",
+    "Brats18_TCIA02_455_1",
+    "Brats18_TCIA02_471_1",
+    "Brats18_TCIA02_473_1",
+    "Brats18_TCIA02_491_1",
+    "Brats18_TCIA02_605_1",
+    "Brats18_TCIA02_606_1",
+    "Brats18_TCIA02_607_1",
+    "Brats18_TCIA02_608_1",
+    "Brats18_TCIA03_121_1",
+    "Brats18_TCIA03_133_1",
+    "Brats18_TCIA03_138_1",
+    "Brats18_TCIA03_199_1",
+    "Brats18_TCIA03_257_1",
+    "Brats18_TCIA03_265_1",
+    "Brats18_TCIA03_296_1",
+    "Brats18_TCIA03_338_1",
+    "Brats18_TCIA03_375_1",
+    "Brats18_TCIA03_419_1",
+    "Brats18_TCIA03_474_1",
+    "Brats18_TCIA03_498_1",
+    "Brats18_TCIA04_111_1",
+    "Brats18_TCIA04_149_1",
+    "Brats18_TCIA04_192_1",
+    "Brats18_TCIA04_328_1",
+    "Brats18_TCIA04_343_1",
+    "Brats18_TCIA04_361_1",
+    "Brats18_TCIA04_437_1",
+    "Brats18_TCIA04_479_1",
+    "Brats18_TCIA05_277_1",
+    "Brats18_TCIA05_396_1",
+    "Brats18_TCIA05_444_1",
+    "Brats18_TCIA05_478_1",
+    "Brats18_TCIA06_165_1",
+    "Brats18_TCIA06_184_1",
+    "Brats18_TCIA06_211_1",
+    "Brats18_TCIA06_247_1",
+    "Brats18_TCIA06_332_1",
+    "Brats18_TCIA06_372_1",
+    "Brats18_TCIA06_409_1",
+    "Brats18_TCIA06_603_1",
+    "Brats18_TCIA08_105_1",
+    "Brats18_TCIA08_113_1",
+    "Brats18_TCIA08_162_1",
+    "Brats18_TCIA08_167_1",
+    "Brats18_TCIA08_205_1",
+    "Brats18_TCIA08_218_1",
+    "Brats18_TCIA08_234_1",
+    "Brats18_TCIA08_242_1",
+    "Brats18_TCIA08_278_1",
+    "Brats18_TCIA08_280_1",
+    "Brats18_TCIA08_319_1",
+    "Brats18_TCIA08_406_1",
+    "Brats18_TCIA08_436_1",
+    "Brats18_TCIA08_469_1",
+    "Brats18_TCIA09_141_1",
+    "Brats18_TCIA09_177_1",
+    "Brats18_TCIA09_254_1",
+    "Brats18_TCIA09_255_1",
+    "Brats18_TCIA09_312_1",
+    "Brats18_TCIA09_402_1",
+    "Brats18_TCIA09_428_1",
+    "Brats18_TCIA09_451_1",
+    "Brats18_TCIA09_462_1",
+    "Brats18_TCIA09_493_1",
+    "Brats18_TCIA09_620_1",
+    "Brats18_TCIA10_103_1",
+    "Brats18_TCIA10_109_1",
+    "Brats18_TCIA10_130_1",
+    "Brats18_TCIA10_152_1",
+    "Brats18_TCIA10_175_1",
+    "Brats18_TCIA10_202_1",
+    "Brats18_TCIA10_241_1",
+    "Brats18_TCIA10_261_1",
+    "Brats18_TCIA10_266_1",
+    "Brats18_TCIA10_276_1",
+    "Brats18_TCIA10_282_1",
+    "Brats18_TCIA10_299_1",
+    "Brats18_TCIA10_307_1",
+    "Brats18_TCIA10_310_1",
+    "Brats18_TCIA10_325_1",
+    "Brats18_TCIA10_330_1",
+    "Brats18_TCIA10_346_1",
+    "Brats18_TCIA10_351_1",
+    "Brats18_TCIA10_387_1",
+    "Brats18_TCIA10_393_1",
+    "Brats18_TCIA10_408_1",
+    "Brats18_TCIA10_410_1",
+    "Brats18_TCIA10_413_1",
+    "Brats18_TCIA10_420_1",
+    "Brats18_TCIA10_442_1",
+    "Brats18_TCIA10_449_1",
+    "Brats18_TCIA10_490_1",
+    "Brats18_TCIA10_625_1",
+    "Brats18_TCIA10_628_1",
+    "Brats18_TCIA10_629_1",
+    "Brats18_TCIA10_632_1",
+    "Brats18_TCIA10_637_1",
+    "Brats18_TCIA10_639_1",
+    "Brats18_TCIA10_640_1",
+    "Brats18_TCIA10_644_1",
+    "Brats18_TCIA12_101_1",
+    "Brats18_TCIA12_249_1",
+    "Brats18_TCIA12_298_1",
+    "Brats18_TCIA12_466_1",
+    "Brats18_TCIA12_470_1",
+    "Brats18_TCIA12_480_1",
+    "Brats18_TCIA13_615_1",
+    "Brats18_TCIA13_618_1",
+    "Brats18_TCIA13_621_1",
+    "Brats18_TCIA13_623_1",
+    "Brats18_TCIA13_624_1",
+    "Brats18_TCIA13_630_1",
+    "Brats18_TCIA13_633_1",
+    "Brats18_TCIA13_634_1",
+    "Brats18_TCIA13_642_1",
+    "Brats18_TCIA13_645_1",
+    "Brats18_TCIA13_650_1",
+    "Brats18_TCIA13_653_1",
+    "Brats18_TCIA13_654_1"
+   ]
+  },
+  "part2": {
+   "WT/0.05/no refinement": {
+    "dice": 0.8973704465819587,
+    "share": 0.0,
+    "recall": null
+   },
+   "WT/0.1/no refinement": {
+    "dice": 0.8973704465819587,
+    "share": 0.0,
+    "recall": null
+   },
+   "WT/0.2/no refinement": {
+    "dice": 0.8973704465819587,
+    "share": 0.0,
+    "recall": null
+   },
+   "WT/0.4/no refinement": {
+    "dice": 0.8973704465819587,
+    "share": 0.0,
+    "recall": null
+   },
+   "WT/0.05/uncertainty": {
+    "dice": 0.9088446182061513,
+    "share": 0.43591005257307214,
+    "recall": 0.16334833035144822
+   },
+   "WT/0.1/uncertainty": {
+    "dice": 0.918854086155036,
+    "share": 0.43868164599721016,
+    "recall": 0.2985209681873986
+   },
+   "WT/0.2/uncertainty": {
+    "dice": 0.9347612174477548,
+    "share": 0.49629192620983625,
+    "recall": 0.49509073138577814
+   },
+   "WT/0.4/uncertainty": {
+    "dice": 0.9545384354419296,
+    "share": 0.6122549683298943,
+    "recall": 0.6997107604849475
+   },
+   "WT/0.05/coarse disagreement": {
+    "dice": 0.9031293059857771,
+    "share": 0.2187822169389995,
+    "recall": 0.06855099409201527
+   },
+   "WT/0.1/coarse disagreement": {
+    "dice": 0.9080279000893708,
+    "share": 0.2176181196331903,
+    "recall": 0.12535984038011372
+   },
+   "WT/0.2/coarse disagreement": {
+    "dice": 0.9167049390462045,
+    "share": 0.256628902939999,
+    "recall": 0.22479344775586638
+   },
+   "WT/0.4/coarse disagreement": {
+    "dice": 0.9311824134047021,
+    "share": 0.3621177706100034,
+    "recall": 0.38738181492465706
+   },
+   "WT/0.05/attention disagreement": {
+    "dice": 0.8975442942867374,
+    "share": 0.006604569341633624,
+    "recall": 0.0019517348508707676
+   },
+   "WT/0.1/attention disagreement": {
+    "dice": 0.8977150378816294,
+    "share": 0.007036325387123403,
+    "recall": 0.0037136538312292386
+   },
+   "WT/0.2/attention disagreement": {
+    "dice": 0.8981140027831,
+    "share": 0.009869305466693548,
+    "recall": 0.0075789428227673455
+   },
+   "WT/0.4/attention disagreement": {
+    "dice": 0.898918510579325,
+    "share": 0.016579381093880057,
+    "recall": 0.015442517395497714
+   },
+   "WT/0.05/logistic: uncertainty + probability": {
+    "dice": 0.9088885898477822,
+    "share": 0.4375805592765501,
+    "recall": 0.16697972487750498
+   },
+   "WT/0.1/logistic: uncertainty + probability": {
+    "dice": 0.9187460506461751,
+    "share": 0.43647563268684614,
+    "recall": 0.3005150130386186
+   },
+   "WT/0.2/logistic: uncertainty + probability": {
+    "dice": 0.9325571722632005,
+    "share": 0.46703738545639617,
+    "recall": 0.45769206776112437
+   },
+   "WT/0.4/logistic: uncertainty + probability": {
+    "dice": 0.942639040675438,
+    "share": 0.4848154044902694,
+    "recall": 0.5361521652888075
+   },
+   "WT/0.05/logistic: + method content": {
+    "dice": 0.9083270192813492,
+    "share": 0.4162461864647318,
+    "recall": 0.1515868513760621
+   },
+   "WT/0.1/logistic: + method content": {
+    "dice": 0.9169694622495221,
+    "share": 0.4001988780218716,
+    "recall": 0.2636164403093127
+   },
+   "WT/0.2/logistic: + method content": {
+    "dice": 0.9296835590471256,
+    "share": 0.42889559257101817,
+    "recall": 0.41441654339621764
+   },
+   "WT/0.4/logistic: + method content": {
+    "dice": 0.946270866742737,
+    "share": 0.5237113600443535,
+    "recall": 0.5898260086527868
+   },
+   "WT/0.05/oracle (true errors)": {
+    "dice": 0.9236927843130187,
+    "share": 1.0,
+    "recall": null
+   },
+   "WT/0.1/oracle (true errors)": {
+    "dice": 0.9463436365230167,
+    "share": 1.0,
+    "recall": null
+   },
+   "WT/0.2/oracle (true errors)": {
+    "dice": 0.9727107229216284,
+    "share": 1.0,
+    "recall": null
+   },
+   "WT/0.4/oracle (true errors)": {
+    "dice": 0.9907432925645947,
+    "share": 1.0,
+    "recall": null
+   },
+   "WT/0.05/method_vs_base": {
+    "diff": -0.0005615705664330228,
+    "p": 2.876196691460133e-06,
+    "share": -0.021334372811818228
+   },
+   "WT/0.1/method_vs_base": {
+    "diff": -0.001776588396652956,
+    "p": 9.142624580555733e-12,
+    "share": -0.036276754664974514
+   },
+   "WT/0.2/method_vs_base": {
+    "diff": -0.002873613216074822,
+    "p": 2.9798070766997845e-08,
+    "share": -0.03814179288537796
+   },
+   "WT/0.4/method_vs_base": {
+    "diff": 0.003631826067298949,
+    "p": 3.567544296379777e-08,
+    "share": 0.03889595555408411
+   },
+   "WT/verdict": "not useful",
+   "TC/0.05/no refinement": {
+    "dice": 0.8265923938806163,
+    "share": 0.0,
+    "recall": null
+   },
+   "TC/0.1/no refinement": {
+    "dice": 0.8265923938806163,
+    "share": 0.0,
+    "recall": null
+   },
+   "TC/0.2/no refinement": {
+    "dice": 0.8265923938806163,
+    "share": 0.0,
+    "recall": null
+   },
+   "TC/0.4/no refinement": {
+    "dice": 0.8265923938806163,
+    "share": 0.0,
+    "recall": null
+   },
+   "TC/0.05/uncertainty": {
+    "dice": 0.859044040260151,
+    "share": 0.4525757109344937,
+    "recall": 0.3226318377205082
+   },
+   "TC/0.1/uncertainty": {
+    "dice": 0.8762196667916212,
+    "share": 0.4800445793800663,
+    "recall": 0.46240930370814637
+   },
+   "TC/0.2/uncertainty": {
+    "dice": 0.8938962361811965,
+    "share": 0.5023867519998959,
+    "recall": 0.5738077133600259
+   },
+   "TC/0.4/uncertainty": {
+    "dice": 0.9112933079149337,
+    "share": 0.5138565724859734,
+    "recall": 0.6466291980412164
+   },
+   "TC/0.05/coarse disagreement": {
+    "dice": 0.845706168880069,
+    "share": 0.266563680863802,
+    "recall": 0.14974226921971842
+   },
+   "TC/0.1/coarse disagreement": {
+    "dice": 0.861076733257997,
+    "share": 0.3335669929173826,
+    "recall": 0.26352482756728135
+   },
+   "TC/0.2/coarse disagreement": {
+    "dice": 0.8857573218544958,
+    "share": 0.4416341620491537,
+    "recall": 0.43869807923769527
+   },
+   "TC/0.4/coarse disagreement": {
+    "dice": 0.9207103818419303,
+    "share": 0.5709873057979298,
+    "recall": 0.6603318048932524
+   },
+   "TC/0.05/attention disagreement": {
+    "dice": 0.8285712160303592,
+    "share": 0.027596961669026008,
+    "recall": 0.012683960565921708
+   },
+   "TC/0.1/attention disagreement": {
+    "dice": 0.8302017226143525,
+    "share": 0.034913034551341836,
+    "recall": 0.02359961307851435
+   },
+   "TC/0.2/attention disagreement": {
+    "dice": 0.8344266429907008,
+    "share": 0.05847842902038116,
+    "recall": 0.051801259170485434
+   },
+   "TC/0.4/attention disagreement": {
+    "dice": 0.8426373670316053,
+    "share": 0.09734032982992598,
+    "recall": 0.10930803444276362
+   },
+   "TC/0.05/logistic: uncertainty + probability": {
+    "dice": 0.8548587798444548,
+    "share": 0.3942074178153428,
+    "recall": 0.2866680228262126
+   },
+   "TC/0.1/logistic: uncertainty + probability": {
+    "dice": 0.8688097548887487,
+    "share": 0.4083685062451064,
+    "recall": 0.3831085843582296
+   },
+   "TC/0.2/logistic: uncertainty + probability": {
+    "dice": 0.8878886506584208,
+    "share": 0.45754337790737604,
+    "recall": 0.4879628558181751
+   },
+   "TC/0.4/logistic: uncertainty + probability": {
+    "dice": 0.9189952922845275,
+    "share": 0.5605823408513125,
+    "recall": 0.6242472944270361
+   },
+   "TC/0.05/logistic: + method content": {
+    "dice": 0.854820031650571,
+    "share": 0.393667029472967,
+    "recall": 0.258416008332164
+   },
+   "TC/0.1/logistic: + method content": {
+    "dice": 0.8726827973111078,
+    "share": 0.44583244313917325,
+    "recall": 0.39982421347592106
+   },
+   "TC/0.2/logistic: + method content": {
+    "dice": 0.8976915500065787,
+    "share": 0.530716715347882,
+    "recall": 0.5673596933310234
+   },
+   "TC/0.4/logistic: + method content": {
+    "dice": 0.9314566522384171,
+    "share": 0.6361818994561385,
+    "recall": 0.7341412280292999
+   },
+   "TC/0.05/oracle (true errors)": {
+    "dice": 0.8982967421155833,
+    "share": 1.0,
+    "recall": null
+   },
+   "TC/0.1/oracle (true errors)": {
+    "dice": 0.9299729444434286,
+    "share": 1.0,
+    "recall": null
+   },
+   "TC/0.2/oracle (true errors)": {
+    "dice": 0.9605605808056452,
+    "share": 1.0,
+    "recall": null
+   },
+   "TC/0.4/oracle (true errors)": {
+    "dice": 0.991426159895411,
+    "share": 1.0,
+    "recall": null
+   },
+   "TC/0.05/method_vs_base": {
+    "diff": -3.874819388383077e-05,
+    "p": 0.03566865145702848,
+    "share": -0.000540388342375798
+   },
+   "TC/0.1/method_vs_base": {
+    "diff": 0.0038730424223590854,
+    "p": 0.0033803354363633837,
+    "share": 0.037463936894066845
+   },
+   "TC/0.2/method_vs_base": {
+    "diff": 0.009802899348157923,
+    "p": 8.920772331082262e-15,
+    "share": 0.07317333744050601
+   },
+   "TC/0.4/method_vs_base": {
+    "diff": 0.012461359953889639,
+    "p": 1.2045125806878644e-21,
+    "share": 0.07559955860482594
+   },
+   "TC/verdict": "not useful",
+   "ET/0.05/no refinement": {
+    "dice": 0.7139903373374525,
+    "share": 0.0,
+    "recall": null
+   },
+   "ET/0.1/no refinement": {
+    "dice": 0.7139903373374525,
+    "share": 0.0,
+    "recall": null
+   },
+   "ET/0.2/no refinement": {
+    "dice": 0.7139903373374525,
+    "share": 0.0,
+    "recall": null
+   },
+   "ET/0.4/no refinement": {
+    "dice": 0.7139903373374525,
+    "share": 0.0,
+    "recall": null
+   },
+   "ET/0.05/uncertainty": {
+    "dice": 0.793342187871507,
+    "share": 0.3357502734145239,
+    "recall": 0.4034466738256484
+   },
+   "ET/0.1/uncertainty": {
+    "dice": 0.8117212082811737,
+    "share": 0.3626297008950955,
+    "recall": 0.5173051969901046
+   },
+   "ET/0.2/uncertainty": {
+    "dice": 0.8229058603913287,
+    "share": 0.38767741694361757,
+    "recall": 0.5811477758544787
+   },
+   "ET/0.4/uncertainty": {
+    "dice": 0.8250028275904107,
+    "share": 0.38951657298606607,
+    "recall": 0.5914015943078627
+   },
+   "ET/0.05/coarse disagreement": {
+    "dice": 0.789126377828094,
+    "share": 0.3179125120363926,
+    "recall": 0.23407352552796884
+   },
+   "ET/0.1/coarse disagreement": {
+    "dice": 0.8133862297732137,
+    "share": 0.3688077512880987,
+    "recall": 0.34927523251712195
+   },
+   "ET/0.2/coarse disagreement": {
+    "dice": 0.8475549645026245,
+    "share": 0.47541423116351994,
+    "recall": 0.5076934762181239
+   },
+   "ET/0.4/coarse disagreement": {
+    "dice": 0.8966080070381697,
+    "share": 0.6407622124901323,
+    "recall": 0.7038435876187188
+   },
+   "ET/0.05/attention disagreement": {
+    "dice": 0.7404533373497595,
+    "share": 0.11196915295236318,
+    "recall": 0.08363402571517885
+   },
+   "ET/0.1/attention disagreement": {
+    "dice": 0.7478479360702254,
+    "share": 0.1256283790672632,
+    "recall": 0.11548218527930262
+   },
+   "ET/0.2/attention disagreement": {
+    "dice": 0.7572539219933025,
+    "share": 0.15399379516182332,
+    "recall": 0.1672120965453812
+   },
+   "ET/0.4/attention disagreement": {
+    "dice": 0.7681366960631759,
+    "share": 0.18998676673642084,
+    "recall": 0.22747693357597512
+   },
+   "ET/0.05/logistic: uncertainty + probability": {
+    "dice": 0.8535428172689978,
+    "share": 0.5904686907406538,
+    "recall": 0.411171815464581
+   },
+   "ET/0.1/logistic: uncertainty + probability": {
+    "dice": 0.8821314643498833,
+    "share": 0.6238864547906635,
+    "recall": 0.5155009485220788
+   },
+   "ET/0.2/logistic: uncertainty + probability": {
+    "dice": 0.9048552366060991,
+    "share": 0.67937066323476,
+    "recall": 0.6080734889759032
+   },
+   "ET/0.4/logistic: uncertainty + probability": {
+    "dice": 0.9224751272055464,
+    "share": 0.7315238193837029,
+    "recall": 0.7159317520603176
+   },
+   "ET/0.05/logistic: + method content": {
+    "dice": 0.8506598440048608,
+    "share": 0.5782703733080269,
+    "recall": 0.37843637366416544
+   },
+   "ET/0.1/logistic: + method content": {
+    "dice": 0.8857126479468345,
+    "share": 0.6371744110328692,
+    "recall": 0.5124332150749316
+   },
+   "ET/0.2/logistic: + method content": {
+    "dice": 0.9197514681994118,
+    "share": 0.7323927892308196,
+    "recall": 0.6623088900246864
+   },
+   "ET/0.4/logistic: + method content": {
+    "dice": 0.9484649040340896,
+    "share": 0.8227157994920589,
+    "recall": 0.8154368146440648
+   },
+   "ET/0.05/oracle (true errors)": {
+    "dice": 0.9503322164580843,
+    "share": 1.0,
+    "recall": null
+   },
+   "ET/0.1/oracle (true errors)": {
+    "dice": 0.9834963118963139,
+    "share": 1.0,
+    "recall": null
+   },
+   "ET/0.2/oracle (true errors)": {
+    "dice": 0.9949340247787989,
+    "share": 1.0,
+    "recall": null
+   },
+   "ET/0.4/oracle (true errors)": {
+    "dice": 0.9989910226790986,
+    "share": 1.0,
+    "recall": null
+   },
+   "ET/0.05/method_vs_base": {
+    "diff": -0.002882973264137001,
+    "p": 0.0014729954676156295,
+    "share": -0.012198317432626896
+   },
+   "ET/0.1/method_vs_base": {
+    "diff": 0.003581183596951143,
+    "p": 0.8728278452448912,
+    "share": 0.013287956242205664
+   },
+   "ET/0.2/method_vs_base": {
+    "diff": 0.014896231593312659,
+    "p": 4.764242528331578e-08,
+    "share": 0.05302212599605962
+   },
+   "ET/0.4/method_vs_base": {
+    "diff": 0.0259897768285432,
+    "p": 1.0242875912048699e-19,
+    "share": 0.09119198010835596
+   },
+   "ET/verdict": "not useful"
+  }
+ },
+ "r3ad": {
+  "part1": {
+   "cases": 285,
+   "no_et": 27,
+   "keep": 0.7033955356917833,
+   "oracle": 0.7876060620075727,
+   "own": 0.7438705282581782,
+   "rules": {
+    "volume threshold": {
+     "et_dice": 0.7438769961913556,
+     "share_of_oracle": 0.4807173434324221,
+     "fp_cleared": 15,
+     "true_et_cleared": 14
+    },
+    "logistic: volume features": {
+     "et_dice": 0.7441130117897627,
+     "share_of_oracle": 0.48352002866350685,
+     "fp_cleared": 17,
+     "true_et_cleared": 19
+    },
+    "logistic: method content only": {
+     "et_dice": 0.7381274043446456,
+     "share_of_oracle": 0.41244094025274103,
+     "fp_cleared": 17,
+     "true_et_cleared": 21
+    },
+    "logistic: volume + method content": {
+     "et_dice": 0.7423987294245754,
+     "share_of_oracle": 0.4631629255769072,
+     "fp_cleared": 16,
+     "true_et_cleared": 17
+    }
+   },
+   "method_vs_volume": {
+    "diff": -0.0017142823651873362,
+    "p": 0.8299917461012731,
+    "share": -0.020357103086599635,
+    "verdict": "not useful"
+   },
+   "cases_list": [
+    "Brats18_2013_0_1",
+    "Brats18_2013_10_1",
+    "Brats18_2013_11_1",
+    "Brats18_2013_12_1",
+    "Brats18_2013_13_1",
+    "Brats18_2013_14_1",
+    "Brats18_2013_15_1",
+    "Brats18_2013_16_1",
+    "Brats18_2013_17_1",
+    "Brats18_2013_18_1",
+    "Brats18_2013_19_1",
+    "Brats18_2013_1_1",
+    "Brats18_2013_20_1",
+    "Brats18_2013_21_1",
+    "Brats18_2013_22_1",
+    "Brats18_2013_23_1",
+    "Brats18_2013_24_1",
+    "Brats18_2013_25_1",
+    "Brats18_2013_26_1",
+    "Brats18_2013_27_1",
+    "Brats18_2013_28_1",
+    "Brats18_2013_29_1",
+    "Brats18_2013_2_1",
+    "Brats18_2013_3_1",
+    "Brats18_2013_4_1",
+    "Brats18_2013_5_1",
+    "Brats18_2013_6_1",
+    "Brats18_2013_7_1",
+    "Brats18_2013_8_1",
+    "Brats18_2013_9_1",
+    "Brats18_CBICA_AAB_1",
+    "Brats18_CBICA_AAG_1",
+    "Brats18_CBICA_AAL_1",
+    "Brats18_CBICA_AAP_1",
+    "Brats18_CBICA_ABB_1",
+    "Brats18_CBICA_ABE_1",
+    "Brats18_CBICA_ABM_1",
+    "Brats18_CBICA_ABN_1",
+    "Brats18_CBICA_ABO_1",
+    "Brats18_CBICA_ABY_1",
+    "Brats18_CBICA_ALN_1",
+    "Brats18_CBICA_ALU_1",
+    "Brats18_CBICA_ALX_1",
+    "Brats18_CBICA_AME_1",
+    "Brats18_CBICA_AMH_1",
+    "Brats18_CBICA_ANG_1",
+    "Brats18_CBICA_ANI_1",
+    "Brats18_CBICA_ANP_1",
+    "Brats18_CBICA_ANZ_1",
+    "Brats18_CBICA_AOD_1",
+    "Brats18_CBICA_AOH_1",
+    "Brats18_CBICA_AOO_1",
+    "Brats18_CBICA_AOP_1",
+    "Brats18_CBICA_AOZ_1",
+    "Brats18_CBICA_APR_1",
+    "Brats18_CBICA_APY_1",
+    "Brats18_CBICA_APZ_1",
+    "Brats18_CBICA_AQA_1",
+    "Brats18_CBICA_AQD_1",
+    "Brats18_CBICA_AQG_1",
+    "Brats18_CBICA_AQJ_1",
+    "Brats18_CBICA_AQN_1",
+    "Brats18_CBICA_AQO_1",
+    "Brats18_CBICA_AQP_1",
+    "Brats18_CBICA_AQQ_1",
+    "Brats18_CBICA_AQR_1",
+    "Brats18_CBICA_AQT_1",
+    "Brats18_CBICA_AQU_1",
+    "Brats18_CBICA_AQV_1",
+    "Brats18_CBICA_AQY_1",
+    "Brats18_CBICA_AQZ_1",
+    "Brats18_CBICA_ARF_1",
+    "Brats18_CBICA_ARW_1",
+    "Brats18_CBICA_ARZ_1",
+    "Brats18_CBICA_ASA_1",
+    "Brats18_CBICA_ASE_1",
+    "Brats18_CBICA_ASG_1",
+    "Brats18_CBICA_ASH_1",
+    "Brats18_CBICA_ASK_1",
+    "Brats18_CBICA_ASN_1",
+    "Brats18_CBICA_ASO_1",
+    "Brats18_CBICA_ASU_1",
+    "Brats18_CBICA_ASV_1",
+    "Brats18_CBICA_ASW_1",
+    "Brats18_CBICA_ASY_1",
+    "Brats18_CBICA_ATB_1",
+    "Brats18_CBICA_ATD_1",
+    "Brats18_CBICA_ATF_1",
+    "Brats18_CBICA_ATP_1",
+    "Brats18_CBICA_ATV_1",
+    "Brats18_CBICA_ATX_1",
+    "Brats18_CBICA_AUN_1",
+    "Brats18_CBICA_AUQ_1",
+    "Brats18_CBICA_AUR_1",
+    "Brats18_CBICA_AVG_1",
+    "Brats18_CBICA_AVJ_1",
+    "Brats18_CBICA_AVV_1",
+    "Brats18_CBICA_AWG_1",
+    "Brats18_CBICA_AWH_1",
+    "Brats18_CBICA_AWI_1",
+    "Brats18_CBICA_AXJ_1",
+    "Brats18_CBICA_AXL_1",
+    "Brats18_CBICA_AXM_1",
+    "Brats18_CBICA_AXN_1",
+    "Brats18_CBICA_AXO_1",
+    "Brats18_CBICA_AXQ_1",
+    "Brats18_CBICA_AXW_1",
+    "Brats18_CBICA_AYA_1",
+    "Brats18_CBICA_AYI_1",
+    "Brats18_CBICA_AYU_1",
+    "Brats18_CBICA_AYW_1",
+    "Brats18_CBICA_AZD_1",
+    "Brats18_CBICA_AZH_1",
+    "Brats18_CBICA_BFB_1",
+    "Brats18_CBICA_BFP_1",
+    "Brats18_CBICA_BHB_1",
+    "Brats18_CBICA_BHK_1",
+    "Brats18_CBICA_BHM_1",
+    "Brats18_TCIA01_131_1",
+    "Brats18_TCIA01_147_1",
+    "Brats18_TCIA01_150_1",
+    "Brats18_TCIA01_180_1",
+    "Brats18_TCIA01_186_1",
+    "Brats18_TCIA01_190_1",
+    "Brats18_TCIA01_201_1",
+    "Brats18_TCIA01_203_1",
+    "Brats18_TCIA01_221_1",
+    "Brats18_TCIA01_231_1",
+    "Brats18_TCIA01_235_1",
+    "Brats18_TCIA01_335_1",
+    "Brats18_TCIA01_378_1",
+    "Brats18_TCIA01_390_1",
+    "Brats18_TCIA01_401_1",
+    "Brats18_TCIA01_411_1",
+    "Brats18_TCIA01_412_1",
+    "Brats18_TCIA01_425_1",
+    "Brats18_TCIA01_429_1",
+    "Brats18_TCIA01_448_1",
+    "Brats18_TCIA01_460_1",
+    "Brats18_TCIA01_499_1",
+    "Brats18_TCIA02_117_1",
+    "Brats18_TCIA02_118_1",
+    "Brats18_TCIA02_135_1",
+    "Brats18_TCIA02_151_1",
+    "Brats18_TCIA02_168_1",
+    "Brats18_TCIA02_171_1",
+    "Brats18_TCIA02_179_1",
+    "Brats18_TCIA02_198_1",
+    "Brats18_TCIA02_208_1",
+    "Brats18_TCIA02_222_1",
+    "Brats18_TCIA02_226_1",
+    "Brats18_TCIA02_274_1",
+    "Brats18_TCIA02_283_1",
+    "Brats18_TCIA02_290_1",
+    "Brats18_TCIA02_300_1",
+    "Brats18_TCIA02_309_1",
+    "Brats18_TCIA02_314_1",
+    "Brats18_TCIA02_321_1",
+    "Brats18_TCIA02_322_1",
+    "Brats18_TCIA02_331_1",
+    "Brats18_TCIA02_368_1",
+    "Brats18_TCIA02_370_1",
+    "Brats18_TCIA02_374_1",
+    "Brats18_TCIA02_377_1",
+    "Brats18_TCIA02_394_1",
+    "Brats18_TCIA02_430_1",
+    "Brats18_TCIA02_455_1",
+    "Brats18_TCIA02_471_1",
+    "Brats18_TCIA02_473_1",
+    "Brats18_TCIA02_491_1",
+    "Brats18_TCIA02_605_1",
+    "Brats18_TCIA02_606_1",
+    "Brats18_TCIA02_607_1",
+    "Brats18_TCIA02_608_1",
+    "Brats18_TCIA03_121_1",
+    "Brats18_TCIA03_133_1",
+    "Brats18_TCIA03_138_1",
+    "Brats18_TCIA03_199_1",
+    "Brats18_TCIA03_257_1",
+    "Brats18_TCIA03_265_1",
+    "Brats18_TCIA03_296_1",
+    "Brats18_TCIA03_338_1",
+    "Brats18_TCIA03_375_1",
+    "Brats18_TCIA03_419_1",
+    "Brats18_TCIA03_474_1",
+    "Brats18_TCIA03_498_1",
+    "Brats18_TCIA04_111_1",
+    "Brats18_TCIA04_149_1",
+    "Brats18_TCIA04_192_1",
+    "Brats18_TCIA04_328_1",
+    "Brats18_TCIA04_343_1",
+    "Brats18_TCIA04_361_1",
+    "Brats18_TCIA04_437_1",
+    "Brats18_TCIA04_479_1",
+    "Brats18_TCIA05_277_1",
+    "Brats18_TCIA05_396_1",
+    "Brats18_TCIA05_444_1",
+    "Brats18_TCIA05_478_1",
+    "Brats18_TCIA06_165_1",
+    "Brats18_TCIA06_184_1",
+    "Brats18_TCIA06_211_1",
+    "Brats18_TCIA06_247_1",
+    "Brats18_TCIA06_332_1",
+    "Brats18_TCIA06_372_1",
+    "Brats18_TCIA06_409_1",
+    "Brats18_TCIA06_603_1",
+    "Brats18_TCIA08_105_1",
+    "Brats18_TCIA08_113_1",
+    "Brats18_TCIA08_162_1",
+    "Brats18_TCIA08_167_1",
+    "Brats18_TCIA08_205_1",
+    "Brats18_TCIA08_218_1",
+    "Brats18_TCIA08_234_1",
+    "Brats18_TCIA08_242_1",
+    "Brats18_TCIA08_278_1",
+    "Brats18_TCIA08_280_1",
+    "Brats18_TCIA08_319_1",
+    "Brats18_TCIA08_406_1",
+    "Brats18_TCIA08_436_1",
+    "Brats18_TCIA08_469_1",
+    "Brats18_TCIA09_141_1",
+    "Brats18_TCIA09_177_1",
+    "Brats18_TCIA09_254_1",
+    "Brats18_TCIA09_255_1",
+    "Brats18_TCIA09_312_1",
+    "Brats18_TCIA09_402_1",
+    "Brats18_TCIA09_428_1",
+    "Brats18_TCIA09_451_1",
+    "Brats18_TCIA09_462_1",
+    "Brats18_TCIA09_493_1",
+    "Brats18_TCIA09_620_1",
+    "Brats18_TCIA10_103_1",
+    "Brats18_TCIA10_109_1",
+    "Brats18_TCIA10_130_1",
+    "Brats18_TCIA10_152_1",
+    "Brats18_TCIA10_175_1",
+    "Brats18_TCIA10_202_1",
+    "Brats18_TCIA10_241_1",
+    "Brats18_TCIA10_261_1",
+    "Brats18_TCIA10_266_1",
+    "Brats18_TCIA10_276_1",
+    "Brats18_TCIA10_282_1",
+    "Brats18_TCIA10_299_1",
+    "Brats18_TCIA10_307_1",
+    "Brats18_TCIA10_310_1",
+    "Brats18_TCIA10_325_1",
+    "Brats18_TCIA10_330_1",
+    "Brats18_TCIA10_346_1",
+    "Brats18_TCIA10_351_1",
+    "Brats18_TCIA10_387_1",
+    "Brats18_TCIA10_393_1",
+    "Brats18_TCIA10_408_1",
+    "Brats18_TCIA10_410_1",
+    "Brats18_TCIA10_413_1",
+    "Brats18_TCIA10_420_1",
+    "Brats18_TCIA10_442_1",
+    "Brats18_TCIA10_449_1",
+    "Brats18_TCIA10_490_1",
+    "Brats18_TCIA10_625_1",
+    "Brats18_TCIA10_628_1",
+    "Brats18_TCIA10_629_1",
+    "Brats18_TCIA10_632_1",
+    "Brats18_TCIA10_637_1",
+    "Brats18_TCIA10_639_1",
+    "Brats18_TCIA10_640_1",
+    "Brats18_TCIA10_644_1",
+    "Brats18_TCIA12_101_1",
+    "Brats18_TCIA12_249_1",
+    "Brats18_TCIA12_298_1",
+    "Brats18_TCIA12_466_1",
+    "Brats18_TCIA12_470_1",
+    "Brats18_TCIA12_480_1",
+    "Brats18_TCIA13_615_1",
+    "Brats18_TCIA13_618_1",
+    "Brats18_TCIA13_621_1",
+    "Brats18_TCIA13_623_1",
+    "Brats18_TCIA13_624_1",
+    "Brats18_TCIA13_630_1",
+    "Brats18_TCIA13_633_1",
+    "Brats18_TCIA13_634_1",
+    "Brats18_TCIA13_642_1",
+    "Brats18_TCIA13_645_1",
+    "Brats18_TCIA13_650_1",
+    "Brats18_TCIA13_653_1",
+    "Brats18_TCIA13_654_1"
+   ]
+  },
+  "part2": {
+   "WT/0.05/no refinement": {
+    "dice": 0.894228929236819,
+    "share": 0.0,
+    "recall": null
+   },
+   "WT/0.1/no refinement": {
+    "dice": 0.894228929236819,
+    "share": 0.0,
+    "recall": null
+   },
+   "WT/0.2/no refinement": {
+    "dice": 0.894228929236819,
+    "share": 0.0,
+    "recall": null
+   },
+   "WT/0.4/no refinement": {
+    "dice": 0.894228929236819,
+    "share": 0.0,
+    "recall": null
+   },
+   "WT/0.05/uncertainty": {
+    "dice": 0.9057002414681568,
+    "share": 0.4380887998199159,
+    "recall": 0.1588389884809198
+   },
+   "WT/0.1/uncertainty": {
+    "dice": 0.9157107196989368,
+    "share": 0.43781815345039593,
+    "recall": 0.2907606454916462
+   },
+   "WT/0.2/uncertainty": {
+    "dice": 0.9317871335458656,
+    "share": 0.48995500377360734,
+    "recall": 0.4856437892796255
+   },
+   "WT/0.4/uncertainty": {
+    "dice": 0.9521142069035669,
+    "share": 0.6092842841421372,
+    "recall": 0.6940287448499275
+   },
+   "WT/0.05/coarse disagreement": {
+    "dice": 0.900167426868996,
+    "share": 0.22679090656313203,
+    "recall": 0.0694144738204941
+   },
+   "WT/0.1/coarse disagreement": {
+    "dice": 0.9052160088369303,
+    "share": 0.22392653493274176,
+    "recall": 0.12719046874405135
+   },
+   "WT/0.2/coarse disagreement": {
+    "dice": 0.91415960510395,
+    "share": 0.26000003326406645,
+    "recall": 0.2278689020868244
+   },
+   "WT/0.4/coarse disagreement": {
+    "dice": 0.9289848746713356,
+    "share": 0.3658313855842023,
+    "recall": 0.3915501048318033
+   },
+   "WT/0.05/attention disagreement": {
+    "dice": 0.8945205299359998,
+    "share": 0.011136215086345299,
+    "recall": 0.0024435510852925733
+   },
+   "WT/0.1/attention disagreement": {
+    "dice": 0.8948947531727253,
+    "share": 0.013570088892526823,
+    "recall": 0.005651028904228437
+   },
+   "WT/0.2/attention disagreement": {
+    "dice": 0.8956668904490634,
+    "share": 0.018758519054167,
+    "recall": 0.012317535672073023
+   },
+   "WT/0.4/attention disagreement": {
+    "dice": 0.8972507668812767,
+    "share": 0.031807020026697476,
+    "recall": 0.026906723478455175
+   },
+   "WT/0.05/logistic: uncertainty + probability": {
+    "dice": 0.9056928603099768,
+    "share": 0.43780691378428677,
+    "recall": 0.16172791885483637
+   },
+   "WT/0.1/logistic: uncertainty + probability": {
+    "dice": 0.9155491884082426,
+    "share": 0.43452600089258653,
+    "recall": 0.2922151073431119
+   },
+   "WT/0.2/logistic: uncertainty + probability": {
+    "dice": 0.9296997370426128,
+    "share": 0.46272445906458043,
+    "recall": 0.4523621517859588
+   },
+   "WT/0.4/logistic: uncertainty + probability": {
+    "dice": 0.9408734923371073,
+    "share": 0.4909676585002825,
+    "recall": 0.5410192319095678
+   },
+   "WT/0.05/logistic: + method content": {
+    "dice": 0.9052133591143652,
+    "share": 0.4194947888014249,
+    "recall": 0.1482419793651264
+   },
+   "WT/0.1/logistic: + method content": {
+    "dice": 0.9140033861986541,
+    "share": 0.4030211656603896,
+    "recall": 0.25977635608479555
+   },
+   "WT/0.2/logistic: + method content": {
+    "dice": 0.9269721377871025,
+    "share": 0.42714232919144074,
+    "recall": 0.4107244732262374
+   },
+   "WT/0.4/logistic: + method content": {
+    "dice": 0.9436467167627638,
+    "share": 0.5201578451428917,
+    "recall": 0.5843244082037208
+   },
+   "WT/0.05/oracle (true errors)": {
+    "dice": 0.9204138311015854,
+    "share": 1.0,
+    "recall": null
+   },
+   "WT/0.1/oracle (true errors)": {
+    "dice": 0.9432944837206206,
+    "share": 1.0,
+    "recall": null
+   },
+   "WT/0.2/oracle (true errors)": {
+    "dice": 0.9708853650723046,
+    "share": 1.0,
+    "recall": null
+   },
+   "WT/0.4/oracle (true errors)": {
+    "dice": 0.9892342972946041,
+    "share": 1.0,
+    "recall": null
+   },
+   "WT/0.05/method_vs_base": {
+    "diff": -0.0004795011956115758,
+    "p": 0.00015071090809568009,
+    "share": -0.018312124982861888
+   },
+   "WT/0.1/method_vs_base": {
+    "diff": -0.0015458022095885537,
+    "p": 4.162926840753523e-09,
+    "share": -0.031504835232196944
+   },
+   "WT/0.2/method_vs_base": {
+    "diff": -0.002727599255510249,
+    "p": 1.1621172275291375e-07,
+    "share": -0.03558212987313968
+   },
+   "WT/0.4/method_vs_base": {
+    "diff": 0.0027732244256565286,
+    "p": 2.8365110775339236e-05,
+    "share": 0.029190186642609178
+   },
+   "WT/verdict": "not useful",
+   "TC/0.05/no refinement": {
+    "dice": 0.8220894455199828,
+    "share": 0.0,
+    "recall": null
+   },
+   "TC/0.1/no refinement": {
+    "dice": 0.8220894455199828,
+    "share": 0.0,
+    "recall": null
+   },
+   "TC/0.2/no refinement": {
+    "dice": 0.8220894455199828,
+    "share": 0.0,
+    "recall": null
+   },
+   "TC/0.4/no refinement": {
+    "dice": 0.8220894455199828,
+    "share": 0.0,
+    "recall": null
+   },
+   "TC/0.05/uncertainty": {
+    "dice": 0.8553035301987484,
+    "share": 0.44873554330871895,
+    "recall": 0.3141028222021206
+   },
+   "TC/0.1/uncertainty": {
+    "dice": 0.8721407760124789,
+    "share": 0.47397936246562594,
+    "recall": 0.45011667964767726
+   },
+   "TC/0.2/uncertainty": {
+    "dice": 0.889684771921424,
+    "share": 0.48600580647505787,
+    "recall": 0.5604870111229401
+   },
+   "TC/0.4/uncertainty": {
+    "dice": 0.9062668193720753,
+    "share": 0.5096266307340616,
+    "recall": 0.6327770994188261
+   },
+   "TC/0.05/coarse disagreement": {
+    "dice": 0.8409437346477587,
+    "share": 0.2547289728824361,
+    "recall": 0.1455896291722709
+   },
+   "TC/0.1/coarse disagreement": {
+    "dice": 0.8571119260865699,
+    "share": 0.3316581766673415,
+    "recall": 0.25804380994236836
+   },
+   "TC/0.2/coarse disagreement": {
+    "dice": 0.8834621893018525,
+    "share": 0.4412658600115689,
+    "recall": 0.4333399813926937
+   },
+   "TC/0.4/coarse disagreement": {
+    "dice": 0.9197976367701904,
+    "share": 0.59154490123981,
+    "recall": 0.6580820056396921
+   },
+   "TC/0.05/attention disagreement": {
+    "dice": 0.8237742366412839,
+    "share": 0.02276220062936494,
+    "recall": 0.005070995356164115
+   },
+   "TC/0.1/attention disagreement": {
+    "dice": 0.8251902633542201,
+    "share": 0.029364327496033227,
+    "recall": 0.010110551014441011
+   },
+   "TC/0.2/attention disagreement": {
+    "dice": 0.8269515486588609,
+    "share": 0.03495819138651271,
+    "recall": 0.01810674714496817
+   },
+   "TC/0.4/attention disagreement": {
+    "dice": 0.8307283417635873,
+    "share": 0.052301602965485035,
+    "recall": 0.03810194951608466
+   },
+   "TC/0.05/logistic: uncertainty + probability": {
+    "dice": 0.850899171887927,
+    "share": 0.3892309042783902,
+    "recall": 0.2768874459534882
+   },
+   "TC/0.1/logistic: uncertainty + probability": {
+    "dice": 0.8658217165887637,
+    "share": 0.41413872031758264,
+    "recall": 0.3724039175303843
+   },
+   "TC/0.2/logistic: uncertainty + probability": {
+    "dice": 0.8842709098548382,
+    "share": 0.4470805058678898,
+    "recall": 0.47590087697926353
+   },
+   "TC/0.4/logistic: uncertainty + probability": {
+    "dice": 0.9128671298771068,
+    "share": 0.5495862285517383,
+    "recall": 0.6168770532445242
+   },
+   "TC/0.05/logistic: + method content": {
+    "dice": 0.8489203267430484,
+    "share": 0.362495916402039,
+    "recall": 0.24058087757123592
+   },
+   "TC/0.1/logistic: + method content": {
+    "dice": 0.8680804146172372,
+    "share": 0.4355282866089067,
+    "recall": 0.38161816645596
+   },
+   "TC/0.2/logistic: + method content": {
+    "dice": 0.8944343368883649,
+    "share": 0.5201548560477303,
+    "recall": 0.5517949873841436
+   },
+   "TC/0.4/logistic: + method content": {
+    "dice": 0.929939118169575,
+    "share": 0.6529434547905753,
+    "recall": 0.7279364764160284
+   },
+   "TC/0.05/oracle (true errors)": {
+    "dice": 0.8961065033930097,
+    "share": 1.0,
+    "recall": null
+   },
+   "TC/0.1/oracle (true errors)": {
+    "dice": 0.927687567413161,
+    "share": 1.0,
+    "recall": null
+   },
+   "TC/0.2/oracle (true errors)": {
+    "dice": 0.961172817572062,
+    "share": 1.0,
+    "recall": null
+   },
+   "TC/0.4/oracle (true errors)": {
+    "dice": 0.9872640435013407,
+    "share": 1.0,
+    "recall": null
+   },
+   "TC/0.05/method_vs_base": {
+    "diff": -0.0019788451448785604,
+    "p": 0.027428981812513544,
+    "share": -0.026734987876351205
+   },
+   "TC/0.1/method_vs_base": {
+    "diff": 0.0022586980284734492,
+    "p": 0.01128280908455133,
+    "share": 0.021389566291324
+   },
+   "TC/0.2/method_vs_base": {
+    "diff": 0.010163427033526684,
+    "p": 1.671890666403152e-14,
+    "share": 0.07307435017984054
+   },
+   "TC/0.4/method_vs_base": {
+    "diff": 0.017071988292468143,
+    "p": 4.0577654896670585e-22,
+    "share": 0.1033572262388369
+   },
+   "TC/verdict": "not useful",
+   "ET/0.05/no refinement": {
+    "dice": 0.7438705282581782,
+    "share": 0.0,
+    "recall": null
+   },
+   "ET/0.1/no refinement": {
+    "dice": 0.7438705282581782,
+    "share": 0.0,
+    "recall": null
+   },
+   "ET/0.2/no refinement": {
+    "dice": 0.7438705282581782,
+    "share": 0.0,
+    "recall": null
+   },
+   "ET/0.4/no refinement": {
+    "dice": 0.7438705282581782,
+    "share": 0.0,
+    "recall": null
+   },
+   "ET/0.05/uncertainty": {
+    "dice": 0.8463980106111628,
+    "share": 0.49099958859192533,
+    "recall": 0.3677481968277743
+   },
+   "ET/0.1/uncertainty": {
+    "dice": 0.8638652248071074,
+    "share": 0.5030472938941797,
+    "recall": 0.4737731517008671
+   },
+   "ET/0.2/uncertainty": {
+    "dice": 0.8739281999595957,
+    "share": 0.515363494464773,
+    "recall": 0.5286157458849378
+   },
+   "ET/0.4/uncertainty": {
+    "dice": 0.8757400407745365,
+    "share": 0.516617457471983,
+    "recall": 0.5363087491074422
+   },
+   "ET/0.05/coarse disagreement": {
+    "dice": 0.8161150030946773,
+    "share": 0.34597560194286936,
+    "recall": 0.2105889598949679
+   },
+   "ET/0.1/coarse disagreement": {
+    "dice": 0.8410751793484497,
+    "share": 0.40750581560035914,
+    "recall": 0.31979042293887083
+   },
+   "ET/0.2/coarse disagreement": {
+    "dice": 0.8772348646816224,
+    "share": 0.528466406917945,
+    "recall": 0.47233229694388135
+   },
+   "ET/0.4/coarse disagreement": {
+    "dice": 0.922791805212903,
+    "share": 0.7009493962944932,
+    "recall": 0.6610788745556623
+   },
+   "ET/0.05/attention disagreement": {
+    "dice": 0.7460620578547331,
+    "share": 0.010495138528720086,
+    "recall": 0.008312033754426315
+   },
+   "ET/0.1/attention disagreement": {
+    "dice": 0.7488628093661112,
+    "share": 0.02092887080789162,
+    "recall": 0.016641410907437933
+   },
+   "ET/0.2/attention disagreement": {
+    "dice": 0.7540798945379708,
+    "share": 0.04045539654365001,
+    "recall": 0.030964270709680955
+   },
+   "ET/0.4/attention disagreement": {
+    "dice": 0.764842489617039,
+    "share": 0.08216062339709751,
+    "recall": 0.06143111849566275
+   },
+   "ET/0.05/logistic: uncertainty + probability": {
+    "dice": 0.8537795881701506,
+    "share": 0.5263496377830719,
+    "recall": 0.36280100968455464
+   },
+   "ET/0.1/logistic: uncertainty + probability": {
+    "dice": 0.8745842483776018,
+    "share": 0.5479840782305312,
+    "recall": 0.4627461022512259
+   },
+   "ET/0.2/logistic: uncertainty + probability": {
+    "dice": 0.8923338122734442,
+    "share": 0.5882971442505814,
+    "recall": 0.5510073348713439
+   },
+   "ET/0.4/logistic: uncertainty + probability": {
+    "dice": 0.9101757594432082,
+    "share": 0.6515242534808241,
+    "recall": 0.656201560769823
+   },
+   "ET/0.05/logistic: + method content": {
+    "dice": 0.8461187881510773,
+    "share": 0.48966240455227833,
+    "recall": 0.32975896040487984
+   },
+   "ET/0.1/logistic: + method content": {
+    "dice": 0.8781815795215744,
+    "share": 0.563064975547345,
+    "recall": 0.46084514097474194
+   },
+   "ET/0.2/logistic: + method content": {
+    "dice": 0.9079867794263127,
+    "share": 0.6503232265655448,
+    "recall": 0.6024806689020813
+   },
+   "ET/0.4/logistic: + method content": {
+    "dice": 0.9399834220788414,
+    "share": 0.7682999857191095,
+    "recall": 0.7571846585922478
+   },
+   "ET/0.05/oracle (true errors)": {
+    "dice": 0.9526843129031104,
+    "share": 1.0,
+    "recall": null
+   },
+   "ET/0.1/oracle (true errors)": {
+    "dice": 0.9824061450985524,
+    "share": 1.0,
+    "recall": null
+   },
+   "ET/0.2/oracle (true errors)": {
+    "dice": 0.9962315765246798,
+    "share": 1.0,
+    "recall": null
+   },
+   "ET/0.4/oracle (true errors)": {
+    "dice": 0.9991261542713773,
+    "share": 1.0,
+    "recall": null
+   },
+   "ET/0.05/method_vs_base": {
+    "diff": -0.007660800019073322,
+    "p": 5.219771872253857e-06,
+    "share": -0.036687233230793544
+   },
+   "ET/0.1/method_vs_base": {
+    "diff": 0.0035973311439725375,
+    "p": 0.3704059126689364,
+    "share": 0.01508089731681386
+   },
+   "ET/0.2/method_vs_base": {
+    "diff": 0.015652967152868458,
+    "p": 1.0945305611405917e-06,
+    "share": 0.06202608231496333
+   },
+   "ET/0.4/method_vs_base": {
+    "diff": 0.02980766263563328,
+    "p": 5.181114507094481e-21,
+    "share": 0.11677573223828551
+   },
+   "ET/verdict": "not useful"
+  }
+ }
+}

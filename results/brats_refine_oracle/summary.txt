@@ -1,0 +1,110 @@
+== Part 1 [r2]: is there ET? (official ET Dice, 285 cases, 27 without ET; decisions fitted on the other four folds)
+rule                                  ET Dice     gain  of oracle  FP cleared  true ET cleared
+no gate (keep every ET prediction)     0.7140
+model output (its own gate, if any)    0.7140  +0.0000
+volume threshold                       0.7445  +0.0306       38%          15               18
+logistic: volume features              0.7676  +0.0536       66%          19               14
+logistic: method content only          0.7561  +0.0422       52%          16               14
+logistic: volume + method content      0.7658  +0.0518       64%          18               13
+oracle (true presence)                 0.7947  +0.0807      100%          23                0
+volume + method vs volume only: -0.0018 ET Dice (paired Wilcoxon p=0.465), -2% of the oracle gain -> method content not useful (pre-set rule: p < 0.05 and at least +10% of the oracle gain)
+
+== Part 2 [r2]: where are the errors? perfect refiner on the top-ranked voxels; budget = share of the predicted WT volume (official Dice, 285 cases)
+-- WT: mean Dice after refining (share of the oracle gain) / recall of error voxels
+error map                                            budget 5%              budget 10%              budget 20%              budget 40%
+no refinement                                    0.8974 (  0%)           0.8974 (  0%)           0.8974 (  0%)           0.8974 (  0%)
+uncertainty                                0.9088 ( 44%) r0.16     0.9189 ( 44%) r0.30     0.9348 ( 50%) r0.50     0.9545 ( 61%) r0.70
+coarse disagreement                        0.9031 ( 22%) r0.07     0.9080 ( 22%) r0.13     0.9167 ( 26%) r0.22     0.9312 ( 36%) r0.39
+attention disagreement                     0.8975 (  1%) r0.00     0.8977 (  1%) r0.00     0.8981 (  1%) r0.01     0.8989 (  2%) r0.02
+logistic: uncertainty + probability        0.9089 ( 44%) r0.17     0.9187 ( 44%) r0.30     0.9326 ( 47%) r0.46     0.9426 ( 48%) r0.54
+logistic: + method content                 0.9083 ( 42%) r0.15     0.9170 ( 40%) r0.26     0.9297 ( 43%) r0.41     0.9463 ( 52%) r0.59
+oracle (true errors)                             0.9237 (100%)           0.9463 (100%)           0.9727 (100%)           0.9907 (100%)
+   budget 5%: + method content vs uncertainty + probability -0.0006 (p=2.88e-06, -2% of the oracle gain)
+   budget 10%: + method content vs uncertainty + probability -0.0018 (p=9.14e-12, -4% of the oracle gain)
+   budget 20%: + method content vs uncertainty + probability -0.0029 (p=2.98e-08, -4% of the oracle gain)
+   budget 40%: + method content vs uncertainty + probability +0.0036 (p=3.57e-08, +4% of the oracle gain)
+   -> method content not useful for WT (pre-set rule: significantly better at every budget, paired Wilcoxon p < 0.05)
+-- TC: mean Dice after refining (share of the oracle gain) / recall of error voxels
+error map                                            budget 5%              budget 10%              budget 20%              budget 40%
+no refinement                                    0.8266 (  0%)           0.8266 (  0%)           0.8266 (  0%)           0.8266 (  0%)
+uncertainty                                0.8590 ( 45%) r0.32     0.8762 ( 48%) r0.46     0.8939 ( 50%) r0.57     0.9113 ( 51%) r0.65
+coarse disagreement                        0.8457 ( 27%) r0.15     0.8611 ( 33%) r0.26     0.8858 ( 44%) r0.44     0.9207 ( 57%) r0.66
+attention disagreement                     0.8286 (  3%) r0.01     0.8302 (  3%) r0.02     0.8344 (  6%) r0.05     0.8426 ( 10%) r0.11
+logistic: uncertainty + probability        0.8549 ( 39%) r0.29     0.8688 ( 41%) r0.38     0.8879 ( 46%) r0.49     0.9190 ( 56%) r0.62
+logistic: + method content                 0.8548 ( 39%) r0.26     0.8727 ( 45%) r0.40     0.8977 ( 53%) r0.57     0.9315 ( 64%) r0.73
+oracle (true errors)                             0.8983 (100%)           0.9300 (100%)           0.9606 (100%)           0.9914 (100%)
+   budget 5%: + method content vs uncertainty + probability -0.0000 (p=0.0357, -0% of the oracle gain)
+   budget 10%: + method content vs uncertainty + probability +0.0039 (p=0.00338, +4% of the oracle gain)
+   budget 20%: + method content vs uncertainty + probability +0.0098 (p=8.92e-15, +7% of the oracle gain)
+   budget 40%: + method content vs uncertainty + probability +0.0125 (p=1.2e-21, +8% of the oracle gain)
+   -> method content not useful for TC (pre-set rule: significantly better at every budget, paired Wilcoxon p < 0.05)
+-- ET: mean Dice after refining (share of the oracle gain) / recall of error voxels
+error map                                            budget 5%              budget 10%              budget 20%              budget 40%
+no refinement                                    0.7140 (  0%)           0.7140 (  0%)           0.7140 (  0%)           0.7140 (  0%)
+uncertainty                                0.7933 ( 34%) r0.40     0.8117 ( 36%) r0.52     0.8229 ( 39%) r0.58     0.8250 ( 39%) r0.59
+coarse disagreement                        0.7891 ( 32%) r0.23     0.8134 ( 37%) r0.35     0.8476 ( 48%) r0.51     0.8966 ( 64%) r0.70
+attention disagreement                     0.7405 ( 11%) r0.08     0.7478 ( 13%) r0.12     0.7573 ( 15%) r0.17     0.7681 ( 19%) r0.23
+logistic: uncertainty + probability        0.8535 ( 59%) r0.41     0.8821 ( 62%) r0.52     0.9049 ( 68%) r0.61     0.9225 ( 73%) r0.72
+logistic: + method content                 0.8507 ( 58%) r0.38     0.8857 ( 64%) r0.51     0.9198 ( 73%) r0.66     0.9485 ( 82%) r0.82
+oracle (true errors)                             0.9503 (100%)           0.9835 (100%)           0.9949 (100%)           0.9990 (100%)
+   budget 5%: + method content vs uncertainty + probability -0.0029 (p=0.00147, -1% of the oracle gain)
+   budget 10%: + method content vs uncertainty + probability +0.0036 (p=0.873, +1% of the oracle gain)
+   budget 20%: + method content vs uncertainty + probability +0.0149 (p=4.76e-08, +5% of the oracle gain)
+   budget 40%: + method content vs uncertainty + probability +0.0260 (p=1.02e-19, +9% of the oracle gain)
+   -> method content not useful for ET (pre-set rule: significantly better at every budget, paired Wilcoxon p < 0.05)
+
+== Part 1 [r3ad]: is there ET? (official ET Dice, 285 cases, 27 without ET; decisions fitted on the other four folds)
+rule                                  ET Dice     gain  of oracle  FP cleared  true ET cleared
+no gate (keep every ET prediction)     0.7034
+model output (its own gate, if any)    0.7439  +0.0405
+volume threshold                       0.7439  +0.0405       48%          15               14
+logistic: volume features              0.7441  +0.0407       48%          17               19
+logistic: method content only          0.7381  +0.0347       41%          17               21
+logistic: volume + method content      0.7424  +0.0390       46%          16               17
+oracle (true presence)                 0.7876  +0.0842      100%          24                0
+volume + method vs volume only: -0.0017 ET Dice (paired Wilcoxon p=0.83), -2% of the oracle gain -> method content not useful (pre-set rule: p < 0.05 and at least +10% of the oracle gain)
+
+== Part 2 [r3ad]: where are the errors? perfect refiner on the top-ranked voxels; budget = share of the predicted WT volume (official Dice, 285 cases)
+-- WT: mean Dice after refining (share of the oracle gain) / recall of error voxels
+error map                                            budget 5%              budget 10%              budget 20%              budget 40%
+no refinement                                    0.8942 (  0%)           0.8942 (  0%)           0.8942 (  0%)           0.8942 (  0%)
+uncertainty                                0.9057 ( 44%) r0.16     0.9157 ( 44%) r0.29     0.9318 ( 49%) r0.49     0.9521 ( 61%) r0.69
+coarse disagreement                        0.9002 ( 23%) r0.07     0.9052 ( 22%) r0.13     0.9142 ( 26%) r0.23     0.9290 ( 37%) r0.39
+attention disagreement                     0.8945 (  1%) r0.00     0.8949 (  1%) r0.01     0.8957 (  2%) r0.01     0.8973 (  3%) r0.03
+logistic: uncertainty + probability        0.9057 ( 44%) r0.16     0.9155 ( 43%) r0.29     0.9297 ( 46%) r0.45     0.9409 ( 49%) r0.54
+logistic: + method content                 0.9052 ( 42%) r0.15     0.9140 ( 40%) r0.26     0.9270 ( 43%) r0.41     0.9436 ( 52%) r0.58
+oracle (true errors)                             0.9204 (100%)           0.9433 (100%)           0.9709 (100%)           0.9892 (100%)
+   budget 5%: + method content vs uncertainty + probability -0.0005 (p=0.000151, -2% of the oracle gain)
+   budget 10%: + method content vs uncertainty + probability -0.0015 (p=4.16e-09, -3% of the oracle gain)
+   budget 20%: + method content vs uncertainty + probability -0.0027 (p=1.16e-07, -4% of the oracle gain)
+   budget 40%: + method content vs uncertainty + probability +0.0028 (p=2.84e-05, +3% of the oracle gain)
+   -> method content not useful for WT (pre-set rule: significantly better at every budget, paired Wilcoxon p < 0.05)
+-- TC: mean Dice after refining (share of the oracle gain) / recall of error voxels
+error map                                            budget 5%              budget 10%              budget 20%              budget 40%
+no refinement                                    0.8221 (  0%)           0.8221 (  0%)           0.8221 (  0%)           0.8221 (  0%)
+uncertainty                                0.8553 ( 45%) r0.31     0.8721 ( 47%) r0.45     0.8897 ( 49%) r0.56     0.9063 ( 51%) r0.63
+coarse disagreement                        0.8409 ( 25%) r0.15     0.8571 ( 33%) r0.26     0.8835 ( 44%) r0.43     0.9198 ( 59%) r0.66
+attention disagreement                     0.8238 (  2%) r0.01     0.8252 (  3%) r0.01     0.8270 (  3%) r0.02     0.8307 (  5%) r0.04
+logistic: uncertainty + probability        0.8509 ( 39%) r0.28     0.8658 ( 41%) r0.37     0.8843 ( 45%) r0.48     0.9129 ( 55%) r0.62
+logistic: + method content                 0.8489 ( 36%) r0.24     0.8681 ( 44%) r0.38     0.8944 ( 52%) r0.55     0.9299 ( 65%) r0.73
+oracle (true errors)                             0.8961 (100%)           0.9277 (100%)           0.9612 (100%)           0.9873 (100%)
+   budget 5%: + method content vs uncertainty + probability -0.0020 (p=0.0274, -3% of the oracle gain)
+   budget 10%: + method content vs uncertainty + probability +0.0023 (p=0.0113, +2% of the oracle gain)
+   budget 20%: + method content vs uncertainty + probability +0.0102 (p=1.67e-14, +7% of the oracle gain)
+   budget 40%: + method content vs uncertainty + probability +0.0171 (p=4.06e-22, +10% of the oracle gain)
+   -> method content not useful for TC (pre-set rule: significantly better at every budget, paired Wilcoxon p < 0.05)
+-- ET: mean Dice after refining (share of the oracle gain) / recall of error voxels
+error map                                            budget 5%              budget 10%              budget 20%              budget 40%
+no refinement                                    0.7439 (  0%)           0.7439 (  0%)           0.7439 (  0%)           0.7439 (  0%)
+uncertainty                                0.8464 ( 49%) r0.37     0.8639 ( 50%) r0.47     0.8739 ( 52%) r0.53     0.8757 ( 52%) r0.54
+coarse disagreement                        0.8161 ( 35%) r0.21     0.8411 ( 41%) r0.32     0.8772 ( 53%) r0.47     0.9228 ( 70%) r0.66
+attention disagreement                     0.7461 (  1%) r0.01     0.7489 (  2%) r0.02     0.7541 (  4%) r0.03     0.7648 (  8%) r0.06
+logistic: uncertainty + probability        0.8538 ( 53%) r0.36     0.8746 ( 55%) r0.46     0.8923 ( 59%) r0.55     0.9102 ( 65%) r0.66
+logistic: + method content                 0.8461 ( 49%) r0.33     0.8782 ( 56%) r0.46     0.9080 ( 65%) r0.60     0.9400 ( 77%) r0.76
+oracle (true errors)                             0.9527 (100%)           0.9824 (100%)           0.9962 (100%)           0.9991 (100%)
+   budget 5%: + method content vs uncertainty + probability -0.0077 (p=5.22e-06, -4% of the oracle gain)
+   budget 10%: + method content vs uncertainty + probability +0.0036 (p=0.37, +2% of the oracle gain)
+   budget 20%: + method content vs uncertainty + probability +0.0157 (p=1.09e-06, +6% of the oracle gain)
+   budget 40%: + method content vs uncertainty + probability +0.0298 (p=5.18e-21, +12% of the oracle gain)
+   -> method content not useful for ET (pre-set rule: significantly better at every budget, paired Wilcoxon p < 0.05)
+

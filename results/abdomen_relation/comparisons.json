@@ -1,0 +1,565 @@
+{
+ "liver/unet": {
+  "mean": 0.9624421750179678,
+  "median": 0.9682920248791298,
+  "failures": 0,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 0,
+   "false_positive": 0
+  }
+ },
+ "spleen/unet": {
+  "mean": 0.9455474407782759,
+  "median": 0.9608656082833713,
+  "failures": 1,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 1,
+   "false_positive": 0
+  }
+ },
+ "stomach/unet": {
+  "mean": 0.8502453627361674,
+  "median": 0.9149484458192476,
+  "failures": 6,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 5,
+   "false_positive": 1
+  }
+ },
+ "gallbladder/unet": {
+  "mean": 0.7179543514825457,
+  "median": 0.848986817321677,
+  "failures": 17,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 2,
+   "low_dice": 8,
+   "false_positive": 7
+  }
+ },
+ "pancreas/unet": {
+  "mean": 0.7716059934126314,
+  "median": 0.8201401795978109,
+  "failures": 6,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 6,
+   "false_positive": 0
+  }
+ },
+ "liver/no_relation": {
+  "mean": 0.9619928019259831,
+  "median": 0.9661959649964079,
+  "failures": 0,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 0,
+   "false_positive": 0
+  }
+ },
+ "spleen/no_relation": {
+  "mean": 0.9445550537047712,
+  "median": 0.9602109437765456,
+  "failures": 0,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 0,
+   "false_positive": 0
+  }
+ },
+ "stomach/no_relation": {
+  "mean": 0.8298186320994065,
+  "median": 0.9064744419285258,
+  "failures": 9,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 8,
+   "false_positive": 1
+  }
+ },
+ "gallbladder/no_relation": {
+  "mean": 0.7389449200714722,
+  "median": 0.8573518653986832,
+  "failures": 12,
+  "by_status": {
+   "missed": 4,
+   "wrong_location": 2,
+   "low_dice": 2,
+   "false_positive": 4
+  }
+ },
+ "pancreas/no_relation": {
+  "mean": 0.7527249525599727,
+  "median": 0.8128477797579544,
+  "failures": 8,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 8,
+   "false_positive": 0
+  }
+ },
+ "liver/fixed": {
+  "mean": 0.9609998351382114,
+  "median": 0.9671757669770661,
+  "failures": 0,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 0,
+   "false_positive": 0
+  }
+ },
+ "spleen/fixed": {
+  "mean": 0.946152203020807,
+  "median": 0.9602583092285839,
+  "failures": 0,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 0,
+   "false_positive": 0
+  }
+ },
+ "stomach/fixed": {
+  "mean": 0.8207079719412468,
+  "median": 0.9019957992735863,
+  "failures": 8,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 7,
+   "false_positive": 1
+  }
+ },
+ "gallbladder/fixed": {
+  "mean": 0.7067786094447407,
+  "median": 0.8518319697803052,
+  "failures": 18,
+  "by_status": {
+   "missed": 4,
+   "wrong_location": 0,
+   "low_dice": 9,
+   "false_positive": 5
+  }
+ },
+ "pancreas/fixed": {
+  "mean": 0.7472505195393592,
+  "median": 0.7995098240255787,
+  "failures": 8,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 1,
+   "low_dice": 7,
+   "false_positive": 0
+  }
+ },
+ "liver/contour": {
+  "mean": 0.9614827650719556,
+  "median": 0.96603295824201,
+  "failures": 0,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 0,
+   "false_positive": 0
+  }
+ },
+ "spleen/contour": {
+  "mean": 0.9463128084871536,
+  "median": 0.9608176436394815,
+  "failures": 0,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 0,
+   "false_positive": 0
+  }
+ },
+ "stomach/contour": {
+  "mean": 0.8220888451747291,
+  "median": 0.895711182234971,
+  "failures": 8,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 7,
+   "false_positive": 1
+  }
+ },
+ "gallbladder/contour": {
+  "mean": 0.722148054134465,
+  "median": 0.8489028213166144,
+  "failures": 15,
+  "by_status": {
+   "missed": 2,
+   "wrong_location": 3,
+   "low_dice": 6,
+   "false_positive": 4
+  }
+ },
+ "pancreas/contour": {
+  "mean": 0.7527036439483098,
+  "median": 0.8111672767008155,
+  "failures": 6,
+  "by_status": {
+   "missed": 0,
+   "wrong_location": 0,
+   "low_dice": 6,
+   "false_positive": 0
+  }
+ },
+ "liver/no_relation_vs_unet": {
+  "mean_diff": -0.00044937309198493034,
+  "wilcoxon_p": 0.0006080233557528743,
+  "rescued": [],
+  "new_failures": []
+ },
+ "spleen/no_relation_vs_unet": {
+  "mean_diff": -0.0009923870735046064,
+  "wilcoxon_p": 0.0026251122102243342,
+  "rescued": [
+   "amos_0342"
+  ],
+  "new_failures": []
+ },
+ "stomach/no_relation_vs_unet": {
+  "mean_diff": -0.02042673063676075,
+  "wilcoxon_p": 0.00010544345809333726,
+  "rescued": [],
+  "new_failures": [
+   "amos_0034",
+   "amos_0056",
+   "amos_0117"
+  ]
+ },
+ "gallbladder/no_relation_vs_unet": {
+  "mean_diff": -0.0012142051682657367,
+  "wilcoxon_p": 0.3860617977528267,
+  "rescued": [
+   "amos_0070",
+   "amos_0085",
+   "amos_0191",
+   "amos_0208",
+   "amos_0310",
+   "amos_0313",
+   "amos_0352"
+  ],
+  "new_failures": [
+   "amos_0132",
+   "amos_0194"
+  ]
+ },
+ "pancreas/no_relation_vs_unet": {
+  "mean_diff": -0.018881040852658702,
+  "wilcoxon_p": 0.00039789718288930177,
+  "rescued": [
+   "amos_0257"
+  ],
+  "new_failures": [
+   "amos_0034",
+   "amos_0208",
+   "amos_0326"
+  ]
+ },
+ "liver/fixed_vs_no_relation": {
+  "mean_diff": -0.0009929667877716453,
+  "wilcoxon_p": 0.7779874954111793,
+  "rescued": [],
+  "new_failures": []
+ },
+ "spleen/fixed_vs_no_relation": {
+  "mean_diff": 0.0015971493160358606,
+  "wilcoxon_p": 0.017835972921502692,
+  "rescued": [],
+  "new_failures": []
+ },
+ "stomach/fixed_vs_no_relation": {
+  "mean_diff": -0.009110660158159693,
+  "wilcoxon_p": 0.027886273986925572,
+  "rescued": [
+   "amos_0117"
+  ],
+  "new_failures": []
+ },
+ "gallbladder/fixed_vs_no_relation": {
+  "mean_diff": -0.025403721277349595,
+  "wilcoxon_p": 0.26267653057188967,
+  "rescued": [
+   "amos_0120",
+   "amos_0356"
+  ],
+  "new_failures": [
+   "amos_0070",
+   "amos_0085",
+   "amos_0106",
+   "amos_0191",
+   "amos_0208",
+   "amos_0313",
+   "amos_0344",
+   "amos_0352"
+  ]
+ },
+ "pancreas/fixed_vs_no_relation": {
+  "mean_diff": -0.005474433020613385,
+  "wilcoxon_p": 0.2623330281559302,
+  "rescued": [
+   "amos_0034",
+   "amos_0208"
+  ],
+  "new_failures": [
+   "amos_0132",
+   "amos_0346"
+  ]
+ },
+ "liver/contour_vs_fixed": {
+  "mean_diff": 0.00048292993374442596,
+  "wilcoxon_p": 0.358601729152343,
+  "rescued": [],
+  "new_failures": []
+ },
+ "spleen/contour_vs_fixed": {
+  "mean_diff": 0.00016060546634643402,
+  "wilcoxon_p": 0.5681610364103444,
+  "rescued": [],
+  "new_failures": []
+ },
+ "stomach/contour_vs_fixed": {
+  "mean_diff": 0.0013808732334822716,
+  "wilcoxon_p": 0.8477688868696438,
+  "rescued": [
+   "amos_0034"
+  ],
+  "new_failures": [
+   "amos_0117"
+  ]
+ },
+ "gallbladder/contour_vs_fixed": {
+  "mean_diff": 0.008167265890192963,
+  "wilcoxon_p": 0.7172531336446055,
+  "rescued": [
+   "amos_0070",
+   "amos_0085",
+   "amos_0191",
+   "amos_0344"
+  ],
+  "new_failures": [
+   "amos_0356"
+  ]
+ },
+ "pancreas/contour_vs_fixed": {
+  "mean_diff": 0.00545312440895044,
+  "wilcoxon_p": 0.41908693342222414,
+  "rescued": [
+   "amos_0132",
+   "amos_0326",
+   "amos_0346"
+  ],
+  "new_failures": [
+   "amos_0106"
+  ]
+ },
+ "liver/contour_vs_no_relation": {
+  "mean_diff": -0.0005100368540272193,
+  "wilcoxon_p": 0.3039220149315086,
+  "rescued": [],
+  "new_failures": []
+ },
+ "spleen/contour_vs_no_relation": {
+  "mean_diff": 0.0017577547823822948,
+  "wilcoxon_p": 0.0013855612488474557,
+  "rescued": [],
+  "new_failures": []
+ },
+ "stomach/contour_vs_no_relation": {
+  "mean_diff": -0.007729786924677421,
+  "wilcoxon_p": 0.017792571673114963,
+  "rescued": [
+   "amos_0034"
+  ],
+  "new_failures": []
+ },
+ "gallbladder/contour_vs_no_relation": {
+  "mean_diff": -0.016971833290517574,
+  "wilcoxon_p": 0.07555182838114169,
+  "rescued": [
+   "amos_0120"
+  ],
+  "new_failures": [
+   "amos_0106",
+   "amos_0208",
+   "amos_0313",
+   "amos_0352"
+  ]
+ },
+ "pancreas/contour_vs_no_relation": {
+  "mean_diff": -2.1308611662944066e-05,
+  "wilcoxon_p": 0.6060299176865905,
+  "rescued": [
+   "amos_0034",
+   "amos_0208",
+   "amos_0326"
+  ],
+  "new_failures": [
+   "amos_0106"
+  ]
+ },
+ "liver/contour_vs_unet": {
+  "mean_diff": -0.0009594099460121497,
+  "wilcoxon_p": 0.0008524570416554503,
+  "rescued": [],
+  "new_failures": []
+ },
+ "spleen/contour_vs_unet": {
+  "mean_diff": 0.0007653677088776883,
+  "wilcoxon_p": 0.75175516524754,
+  "rescued": [
+   "amos_0342"
+  ],
+  "new_failures": []
+ },
+ "stomach/contour_vs_unet": {
+  "mean_diff": -0.02815651756143817,
+  "wilcoxon_p": 8.751408622400299e-07,
+  "rescued": [],
+  "new_failures": [
+   "amos_0056",
+   "amos_0117"
+  ]
+ },
+ "gallbladder/contour_vs_unet": {
+  "mean_diff": -0.01801107110527282,
+  "wilcoxon_p": 0.2870222615666653,
+  "rescued": [
+   "amos_0070",
+   "amos_0085",
+   "amos_0120",
+   "amos_0191",
+   "amos_0310"
+  ],
+  "new_failures": [
+   "amos_0106",
+   "amos_0132",
+   "amos_0194"
+  ]
+ },
+ "pancreas/contour_vs_unet": {
+  "mean_diff": -0.018902349464321646,
+  "wilcoxon_p": 1.9815366734152885e-05,
+  "rescued": [
+   "amos_0257"
+  ],
+  "new_failures": [
+   "amos_0106"
+  ]
+ },
+ "relation/fixed": {
+  "mean_edge": 0.011361212632618845,
+  "edges_off_minus_on": [
+   -2.9057920748476462e-06,
+   -1.9171789671923456e-05,
+   -4.640145695322673e-05,
+   -8.681717933034516e-05,
+   -4.972721282969772e-05
+  ]
+ },
+ "relation/contour": {
+  "mean_edge": 0.5598191893100739,
+  "edges_off_minus_on": [
+   -0.0003691174149302867,
+   -0.0001893532467936998,
+   0.0027373111849432474,
+   0.009085776425547643,
+   -0.0009792797700374223
+  ]
+ },
+ "contour/round_dice": [
+  [
+   0.9356967623960127,
+   0.8968926239875838,
+   0.7437391213168457,
+   0.5647799548485019,
+   0.5979690708552426
+  ],
+  [
+   0.9421079571099255,
+   0.9128828714273836,
+   0.7655825695389269,
+   0.616465305364951,
+   0.6569940711146698
+  ],
+  [
+   0.9421221319942455,
+   0.9131342399357937,
+   0.7653611215350081,
+   0.6129695020526431,
+   0.6581134201890295
+  ],
+  [
+   0.9421648556502755,
+   0.913204146326862,
+   0.7652361009568739,
+   0.613459357114583,
+   0.6580147559127013
+  ],
+  [
+   0.9421266151997504,
+   0.9132854054510381,
+   0.7651143222820971,
+   0.61330161285746,
+   0.6580575693142157
+  ],
+  [
+   0.942148124470818,
+   0.9133965648064404,
+   0.7650264101506346,
+   0.6134159229579005,
+   0.658095657297457
+  ],
+  [
+   0.9421327332369323,
+   0.9133511786103524,
+   0.764971338587845,
+   0.6149857816706163,
+   0.6581072221440317
+  ],
+  [
+   0.9420930909803424,
+   0.9133285777693975,
+   0.7650034416108324,
+   0.6150769275768492,
+   0.6582324553032806
+  ],
+  [
+   0.9420933123426736,
+   0.9132500522689498,
+   0.7649995149193475,
+   0.6150769275768492,
+   0.6580812230403977
+  ],
+  [
+   0.9421083359320457,
+   0.9132711634931664,
+   0.7650078496323977,
+   0.6146736041921593,
+   0.6580630133125329
+  ],
+  [
+   0.9421019055039156,
+   0.9132892254789589,
+   0.7651725744981398,
+   0.6146736041921593,
+   0.6580817133851545
+  ]
+ ]
+}

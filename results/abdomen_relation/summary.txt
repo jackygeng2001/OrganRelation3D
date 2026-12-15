@@ -1,0 +1,50 @@
+test cases: 100; arms: unet, no_relation, fixed, contour; one run each (no seed repeat); spacing 2x2x4 mm
+== Dice per organ (mean / median), failures = missed + wrong location + Dice<0.5 + false positive
+arm                         liver              spleen             stomach         gallbladder            pancreas     mean
+unet             0.9624/0.968 f0     0.9455/0.961 f1     0.8502/0.915 f6     0.7180/0.849 f17    0.7716/0.820 f6    0.8496
+no_relation      0.9620/0.966 f0     0.9446/0.960 f0     0.8298/0.906 f9     0.7389/0.857 f12    0.7527/0.813 f8    0.8456
+fixed            0.9610/0.967 f0     0.9462/0.960 f0     0.8207/0.902 f8     0.7068/0.852 f18    0.7473/0.800 f8    0.8364
+contour          0.9615/0.966 f0     0.9463/0.961 f0     0.8221/0.896 f8     0.7221/0.849 f15    0.7527/0.811 f6    0.8409
+
+== paired comparisons over test cases (Wilcoxon; p not corrected for multiple comparisons)
+-- no_relation vs unet
+   liver        mean Dice -0.0004 (p=0.000608); rescued 0/0, new failures 0
+   spleen       mean Dice -0.0010 (p=0.00263); rescued 1/1, new failures 0
+   stomach      mean Dice -0.0204 (p=0.000105); rescued 0/6, new failures 3
+   gallbladder  mean Dice -0.0012 (p=0.386); rescued 7/17, new failures 2
+   pancreas     mean Dice -0.0189 (p=0.000398); rescued 1/6, new failures 3
+-- fixed vs no_relation
+   liver        mean Dice -0.0010 (p=0.778); rescued 0/0, new failures 0
+   spleen       mean Dice +0.0016 (p=0.0178); rescued 0/0, new failures 0
+   stomach      mean Dice -0.0091 (p=0.0279); rescued 1/9, new failures 0
+   gallbladder  mean Dice -0.0254 (p=0.263); rescued 2/12, new failures 8
+   pancreas     mean Dice -0.0055 (p=0.262); rescued 2/8, new failures 2
+-- contour vs fixed
+   liver        mean Dice +0.0005 (p=0.359); rescued 0/0, new failures 0
+   spleen       mean Dice +0.0002 (p=0.568); rescued 0/0, new failures 0
+   stomach      mean Dice +0.0014 (p=0.848); rescued 1/8, new failures 1
+   gallbladder  mean Dice +0.0082 (p=0.717); rescued 4/18, new failures 1
+   pancreas     mean Dice +0.0055 (p=0.419); rescued 3/8, new failures 1
+-- contour vs no_relation
+   liver        mean Dice -0.0005 (p=0.304); rescued 0/0, new failures 0
+   spleen       mean Dice +0.0018 (p=0.00139); rescued 0/0, new failures 0
+   stomach      mean Dice -0.0077 (p=0.0178); rescued 1/9, new failures 0
+   gallbladder  mean Dice -0.0170 (p=0.0756); rescued 1/12, new failures 4
+   pancreas     mean Dice -0.0000 (p=0.606); rescued 3/8, new failures 1
+-- contour vs unet
+   liver        mean Dice -0.0010 (p=0.000852); rescued 0/0, new failures 0
+   spleen       mean Dice +0.0008 (p=0.752); rescued 1/1, new failures 0
+   stomach      mean Dice -0.0282 (p=8.75e-07); rescued 0/6, new failures 2
+   gallbladder  mean Dice -0.0180 (p=0.287); rescued 5/17, new failures 3
+   pancreas     mean Dice -0.0189 (p=1.98e-05); rescued 1/6, new failures 1
+
+== is the relation used? (test cases)
+fixed    mean edge weight 0.011; Dice change with all edges set to 0: liver -0.0000, spleen -0.0000, stomach -0.0000, gallbladder -0.0001, pancreas -0.0000
+contour  mean edge weight 0.560; Dice change with all edges set to 0: liver -0.0004, spleen -0.0002, stomach +0.0027, gallbladder +0.0091, pancreas -0.0010
+contour  per-round contour Dice at 1/4 resolution (round 0 = coarse head):
+   liver        0.936 0.942 0.942 0.942 0.942 0.942 0.942 0.942 0.942 0.942 0.942
+   spleen       0.897 0.913 0.913 0.913 0.913 0.913 0.913 0.913 0.913 0.913 0.913
+   stomach      0.744 0.766 0.765 0.765 0.765 0.765 0.765 0.765 0.765 0.765 0.765
+   gallbladder  0.565 0.616 0.613 0.613 0.613 0.613 0.615 0.615 0.615 0.615 0.615
+   pancreas     0.598 0.657 0.658 0.658 0.658 0.658 0.658 0.658 0.658 0.658 0.658
+gallbladder absent in 7 test cases; false positives: unet 7, no_relation 4, fixed 5, contour 4; mean presence probability on them: no_relation 1.00, fixed 0.86, contour 0.71
